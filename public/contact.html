@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us &amp; Book a Free Demo | SR Institute</title>
+  <meta name="description" content="Contact SR Institute to book a free online demo class, request a callback, or enquire about KG–Grade 12 tutoring and Signature Programmes.">
+  <link rel="canonical" href="https://srinstitute.example/contact.html">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="Online Tuition Classes, Online Tutors for Kids, International Curriculum Tutors, IGCSE Online Tutors, IB Online Tutors, Cambridge Online Tuition, AS and A Level Tutors, GCSE Online Classes, Online Maths Tutor, Online Science Tutor, Online English Classes, Public Speaking Classes for Kids, Creative Writing Classes for Kids">
+  <meta property="og:site_name" content="SR Institute">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a> / <span>Contact Us</span></nav>
+        <h1>Contact Us &amp; Book a Free Demo Class</h1>
+        <p class="lead">Complete the enquiry form below and our academic team will help match your child with the right mentor and schedule.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid--2" style="align-items: start;">
+          <div class="card card--royal-top">
+            <h2>Student Enquiry &amp; Demo Booking Form</h2>
+            <p style="color: var(--color-text-muted); margin-block-end: 1.25rem;">Fields marked with <span class="required-mark">*</span> are required.</p>
+            <div id="inline-enquiry-form-mount" data-source="Contact Us Page"></div>
+          </div>
+
+          <aside style="display: grid; gap: 1.25rem;">
+            <article class="card card--gold-top">
+              <div style="display: flex; align-items: center; gap: 0.85rem; margin-block-end: 1rem;">
+                <div style="background: var(--color-navy); padding: 0.5rem 0.65rem; border-radius: var(--radius-sm);">
+                  <img src="/assets/images/sr-logo-white.png" alt="SR Institute Logo" width="40" height="36">
+                </div>
+                <div>
+                  <h3 style="margin: 0;">SR Institute</h3>
+                  <span style="font-size: 0.85rem; color: var(--color-text-muted);">Global Online Learning &amp; Skill Academy</span>
+                </div>
+              </div>
+              <div id="contact-details-mount">
+                <p><strong>Phone / WhatsApp:</strong> <a href="tel:+917079248804">+91 70792 48804</a></p>
+                <p><strong>Centre Address:</strong> Near Fountain Chowk, Main Ring Road, Nehru Colony / Upper Nathanpur, Dehradun, Uttarakhand – 248001, India</p>
+                <p style="margin-bottom: 0;"><strong>Verified Listings:</strong>
+                  <a href="https://targetstudy.com/coaching/36455/sr-institute/" target="_blank" rel="noopener noreferrer">TargetStudy</a> &bull;
+                  <a href="https://www.sulekha.com/sr-institute-dehradun-g-p-o-dehradun-contact-address" target="_blank" rel="noopener noreferrer">Sulekha</a> &bull;
+                  <a href="https://www.kulguru.com/coaching-institute/sr-institute-vabqgnwl/videos" target="_blank" rel="noopener noreferrer">KulGuru</a> &bull;
+                  <a href="https://growfy.in/listings/s-r-institute-dehradun-2026-04-14-17-06-32" target="_blank" rel="noopener noreferrer">Growfy</a>
+                </p>
+              </div>
+            </article>
+
+            <article class="card">
+              <h3>What Happens Next?</h3>
+              <ol class="card__list" style="margin-bottom: 0;">
+                <li>We review your child's grade, curriculum, and time zone.</li>
+                <li>We schedule a short initial assessment &amp; tutor match.</li>
+                <li>You attend a complimentary live demo class.</li>
+              </ol>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module">
+    import { getSiteConfig } from '/js/core/config.js';
+    getSiteConfig().then((cfg) => {
+      const mount = document.getElementById('contact-details-mount');
+      if (!mount) return;
+      const lines = [];
+      if (cfg?.contact?.email) {
+        lines.push(`<p><strong>Email:</strong> <a href="mailto:${cfg.contact.email}">${cfg.contact.email}</a></p>`);
+      }
+      if (cfg?.contact?.phoneDisplay) {
+        lines.push(`<p><strong>Phone / WhatsApp:</strong> <a href="tel:${cfg.contact.phoneDisplay.replace(/[^+\d]/g, '')}">${cfg.contact.phoneDisplay}</a></p>`);
+      }
+      if (cfg?.contact?.address) {
+        lines.push(`<p><strong>Centre Address:</strong> ${cfg.contact.address}</p>`);
+      }
+      const l = cfg?.verifiedListings || {};
+      lines.push(`<p style="margin-bottom: 0;"><strong>Verified Listings:</strong>
+        <a href="${l.targetstudy || 'https://targetstudy.com/coaching/36455/sr-institute/'}" target="_blank" rel="noopener noreferrer">TargetStudy</a> &bull;
+        <a href="${l.sulekha || 'https://www.sulekha.com/sr-institute-dehradun-g-p-o-dehradun-contact-address'}" target="_blank" rel="noopener noreferrer">Sulekha</a> &bull;
+        <a href="${l.kulguru || 'https://www.kulguru.com/coaching-institute/sr-institute-vabqgnwl/videos'}" target="_blank" rel="noopener noreferrer">KulGuru</a> &bull;
+        <a href="${l.growfy || 'https://growfy.in/listings/s-r-institute-dehradun-2026-04-14-17-06-32'}" target="_blank" rel="noopener noreferrer">Growfy</a>
+      </p>`);
+      const socials = Object.entries(cfg?.social || {}).filter(([, url]) => Boolean(url));
+      if (socials.length) {
+        lines.push(`<p><strong>Social:</strong> ${socials.map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${k}</a>`).join(' • ')}</p>`);
+      }
+      mount.innerHTML = lines.join('');
+    });
+  </script>
+</body>
+</html>

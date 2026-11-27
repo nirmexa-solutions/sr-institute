@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Tutors | SR Institute – Verified Academic Mentors</title>
+  <meta name="description" content="Meet SR Institute's subject-specific tutors across Mathematics, English, Science, and Languages for Cambridge, IB, British, American, and Indian curricula.">
+  <link rel="canonical" href="https://srinstitute.example/tutors.html">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="Online Tuition Classes, Online Tutors for Kids, International Curriculum Tutors, IGCSE Online Tutors, IB Online Tutors, Cambridge Online Tuition, AS and A Level Tutors, GCSE Online Classes, Online Maths Tutor, Online Science Tutor, Online English Classes, Public Speaking Classes for Kids, Creative Writing Classes for Kids">
+  <meta property="og:site_name" content="SR Institute">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a> / <span>Our Tutors</span></nav>
+        <h1>Our Tutors</h1>
+        <p class="lead">Subject-specific mentors matched to your child's grade, curriculum board, and learning style.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Tutor Matching &amp; Verification</span>
+          <h2>Verified Tutor Directory</h2>
+          <p class="lead">SR Institute publishes only verified tutor profiles, qualifications, teaching experience, and curriculum specialisations.</p>
+        </div>
+
+        <div id="tutors-directory-mount" class="notice-box">
+          <p style="margin-block-end: 0.75rem;">
+            <strong>Verified Tutor Profiles Pending Owner Publishing:</strong> Tutor profiles are managed in <code>/data/tutors.json</code> so only verified qualifications and teaching experience are displayed.
+          </p>
+          <p style="margin-block-end: 1rem;">
+            During your free demo booking, we match your child directly with an available subject specialist for your curriculum and time zone.
+          </p>
+          <button type="button" class="btn btn--primary btn--sm" data-open-enquiry data-title="Request Tutor Matching & Free Demo" data-source="Tutors Page">
+            Request Tutor Matching
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module">
+    import { getCmsContent } from '/js/core/config.js';
+    getCmsContent('tutors').then((data) => {
+      if (data?.verifiedTutorsPublished && Array.isArray(data.tutors) && data.tutors.length > 0) {
+        const mount = document.getElementById('tutors-directory-mount');
+        mount.className = 'grid grid--3';
+        mount.innerHTML = data.tutors.map((t) => `
+          <article class="card card--royal-top">
+            <span class="card__badge">${t.specialisation || 'Subject Mentor'}</span>
+            <h3>${t.name}</h3>
+            <p class="card__meta">${t.qualification || ''} ${t.experience ? '• ' + t.experience : ''}</p>
+            <p>${t.curricula ? '<strong>Curricula:</strong> ' + t.curricula : ''}</p>
+          </article>
+        `).join('');
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>

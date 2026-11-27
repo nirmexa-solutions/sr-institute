@@ -1,0 +1,211 @@
+{
+  "courses": [
+    {
+      "id": "math-champ",
+      "code": "COURSE 01",
+      "title": "Math Champ",
+      "tagline": "Build Mathematical Confidence. Master Every Concept.",
+      "duration": "50 Sessions",
+      "gradeAdaptability": "Adaptable across Primary, Middle, and High School levels (KG–Grade 12) based on initial assessment.",
+      "audience": "Students seeking strong numerical foundations, concept clarity, school exam excellence, or Olympiad readiness.",
+      "pricingNote": "Contact us for personalised 1-on-1 or small-group fee plans.",
+      "detailUrl": "/courses/math-champ.html",
+      "outcomes": [
+        "Develop speed, accuracy, and confidence in core mathematical operations.",
+        "Transition smoothly from arithmetic to algebraic and geometric reasoning.",
+        "Apply logical problem-solving to word problems, real-world scenarios, and Olympiad challenges."
+      ],
+      "modules": [
+        {
+          "number": 1,
+          "title": "Mathematical Foundations",
+          "topics": [
+            "Number systems",
+            "Place value",
+            "Basic operations",
+            "Fractions and decimals",
+            "Factors and multiples"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Algebra Mastery",
+          "topics": [
+            "Variables and expressions",
+            "Simplification",
+            "Algebraic identities",
+            "Linear equations"
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Geometry and Measurement",
+          "topics": [
+            "Angles and lines",
+            "Triangles and quadrilaterals",
+            "Perimeter and area",
+            "Surface area and volume"
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Advanced Mathematical Thinking",
+          "topics": [
+            "Ratios and proportions",
+            "Percentages",
+            "Integers",
+            "Patterns and sequences",
+            "Statistics"
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Logical Reasoning and Problem Solving",
+          "topics": [
+            "Mathematical reasoning",
+            "Word problems",
+            "Application-based questions",
+            "Olympiad challenges",
+            "Critical thinking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "public-speaking-creative-writing",
+      "code": "COURSE 02",
+      "title": "Public Speaking & Creative Writing",
+      "tagline": "Find Your Voice. Express Your Ideas. Communicate with Confidence.",
+      "duration": "50 Sessions",
+      "gradeAdaptability": "Tailored by age group and language proficiency from early primary through high school.",
+      "audience": "Students who want to overcome stage hesitation, speak persuasively, and write with clarity and imagination.",
+      "pricingNote": "Contact us for personalised 1-on-1 or small-group fee plans.",
+      "detailUrl": "/courses/public-speaking-creative-writing.html",
+      "outcomes": [
+        "Speak with clear pronunciation, poised body language, and structured delivery.",
+        "Craft compelling stories, persuasive essays, and structured debate arguments.",
+        "Present ideas confidently in classrooms, competitions, and everyday communication."
+      ],
+      "modules": [
+        {
+          "number": 1,
+          "title": "Confidence and Communication",
+          "topics": [
+            "Overcoming stage fear",
+            "Voice modulation and clarity",
+            "Pronunciation and articulation",
+            "Active listening and body language"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Public Speaking Fundamentals",
+          "topics": [
+            "Speech structure (opening, body, closing)",
+            "Audience awareness",
+            "Impromptu speaking",
+            "Presentation skills"
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Storytelling and Creative Expression",
+          "topics": [
+            "Narrative arc and character building",
+            "Descriptive language and imagery",
+            "Creative storytelling techniques",
+            "Expressive reading"
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Advanced Communication Skills",
+          "topics": [
+            "Structured debates",
+            "Persuasive communication",
+            "Critical thinking and counter-arguments",
+            "Group discussion etiquette"
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Creative Writing and Performance",
+          "topics": [
+            "Essay writing and organisation",
+            "Genre exploration and editing",
+            "Final speech and writing showcase",
+            "Constructive peer and mentor feedback"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science-wizard",
+      "code": "COURSE 03",
+      "title": "Science Wizard",
+      "tagline": "Explore Science. Discover Ideas. Understand the World.",
+      "duration": "50 Sessions",
+      "gradeAdaptability": "Calibrated to the student's grade level and curriculum (Cambridge, IB, CBSE, ICSE, US, or British).",
+      "audience": "Curious learners building strong conceptual foundations across Physics, Chemistry, Biology, and scientific inquiry.",
+      "pricingNote": "Contact us for personalised 1-on-1 or small-group fee plans.",
+      "detailUrl": "/courses/science-wizard.html",
+      "outcomes": [
+        "Understand core concepts across Biology, Physics, and Chemistry without rote memorisation.",
+        "Apply the scientific method to observe, hypothesise, and explain everyday phenomena.",
+        "Build analytical reasoning skills for school assessments and higher-grade science."
+      ],
+      "modules": [
+        {
+          "number": 1,
+          "title": "Foundations of Science",
+          "topics": [
+            "Scientific methods and inquiry",
+            "Observation and measurement",
+            "Forming hypotheses",
+            "Interpreting simple data and experiments"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Biology and Life Sciences",
+          "topics": [
+            "Cells and living organisms",
+            "Human body systems",
+            "Plants and ecosystems",
+            "Adaptation and health"
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Physics Around Us",
+          "topics": [
+            "Force and motion",
+            "Energy and its forms",
+            "Electricity and simple circuits",
+            "Light, sound, and everyday mechanics"
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Chemistry Explorers",
+          "topics": [
+            "States of matter",
+            "Atoms and molecules",
+            "Physical and chemical changes",
+            "Mixtures, solutions, and reactions"
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Scientific Reasoning and Applications",
+          "topics": [
+            "Real-world science applications",
+            "Case-based problem solving",
+            "Environmental awareness",
+            "Concept synthesis and assessment"
+          ]
+        }
+      ]
+    }
+  ]
+}

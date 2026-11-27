@@ -1,0 +1,5 @@
+{
+  "verifiedTutorsPublished": false,
+  "ownerNote": "Add verified tutor profiles here or via PUT /api/admin/content/tutors. Only verified qualifications and experience should be published.",
+  "tutors": []
+}

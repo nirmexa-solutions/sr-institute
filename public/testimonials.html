@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials &amp; Google Reviews | SR Institute</title>
+  <meta name="description" content="Read parent and student reviews for SR Institute – Global Online Learning & Skill Development Academy, verified on Sulekha, TargetStudy, KulGuru, and Growfy.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://srinstitute.example/testimonials.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a> / <span>Testimonials</span></nav>
+        <h1>Parent Feedback &amp; Reviews</h1>
+        <p class="lead">Read parent and student experiences, verified across Sulekha, TargetStudy, KulGuru, and Growfy.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="testimonials-mount" class="grid grid--3"></div>
+
+        <div class="card" style="margin-block-start: 2.25rem; text-align: center;">
+          <h2>Verified SR Institute Directory Profiles</h2>
+          <p style="max-width: 62ch; margin-inline: auto; color: var(--color-text-muted);">
+            Explore our official listings, academy details, and parent reviews on India's trusted education portals.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-block-start: 0.5rem;">
+            <a href="https://targetstudy.com/coaching/36455/sr-institute/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+              TargetStudy &rarr;
+            </a>
+            <a href="https://www.sulekha.com/sr-institute-dehradun-g-p-o-dehradun-contact-address" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+              Verified on Sulekha &rarr;
+            </a>
+            <a href="https://www.kulguru.com/coaching-institute/sr-institute-vabqgnwl/videos" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+              KulGuru &rarr;
+            </a>
+            <a href="https://growfy.in/listings/s-r-institute-dehradun-2026-04-14-17-06-32" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+              Growfy &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module">
+    import { getCmsContent } from '/js/core/config.js';
+    getCmsContent('testimonials').then((data) => {
+      if (data?.verifiedTestimonialsPublished && Array.isArray(data.testimonials) && data.testimonials.length > 0) {
+        const mount = document.getElementById('testimonials-mount');
+        mount.innerHTML = data.testimonials.map((item) => `
+          <article class="card card--gold-top">
+            <span class="card__badge">&#9733;&#9733;&#9733;&#9733;&#9733; • ${item.source || 'Verified Review'}</span>
+            <p>"${item.quote}"</p>
+            <p class="card__meta" style="margin-top: auto; margin-bottom: 0;">— ${item.author}${item.role ? ', ' + item.role : ''}</p>
+          </article>
+        `).join('');
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>
