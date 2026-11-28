@@ -692,6 +692,12 @@ p {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 
+@media (min-width: 769px) {
+  .grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .grid--3 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
 }
@@ -1600,6 +1606,196 @@ dialog.sr-dialog::backdrop {
   background: linear-gradient(135deg, #fff8e6 0%, #fdecc8 100%);
   color: #9a6e14;
   border-color: rgba(200, 155, 60, 0.3);
+}
+
+/* ==========================================================================
+   Global Curriculum Coverage Cards
+   ========================================================================== */
+
+.curriculum-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.curriculum-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-block-end: 1rem;
+  padding-block-end: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.curriculum-card__head .feature-icon {
+  margin-block-end: 0;
+  flex-shrink: 0;
+}
+
+.curriculum-card__head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.curriculum-card__sub {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+}
+
+.curriculum-card .pill-list li {
+  background-color: #ffffff;
+  border-color: rgba(26, 70, 155, 0.18);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.curriculum-card .pill-list li:hover {
+  background-color: #eef4ff;
+  border-color: var(--color-royal);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Sliding Reviews Marquee (Right to Left)
+   ========================================================================== */
+
+.reviews-marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: 0.5rem 1rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.reviews-track-wrap {
+  display: flex;
+  width: max-content;
+}
+
+.reviews-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding-inline-end: 1.25rem;
+  will-change: transform;
+  animation: reviews-scroll 38s linear infinite;
+}
+
+.reviews-marquee:hover .reviews-track,
+.reviews-marquee:focus-within .reviews-track {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.review-card {
+  width: min(350px, 82vw);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.review-card--royal {
+  border-top: 3px solid var(--color-royal);
+}
+
+.review-card--gold {
+  border-top: 3px solid var(--color-gold);
+}
+
+.review-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.review-card__stars {
+  color: #e5a00d;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+.review-card__source {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-royal-soft);
+  color: var(--color-royal);
+}
+
+.review-card__quote {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.review-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1a469b 0%, #0b1f44 100%);
+}
+
+.review-avatar--gold {
+  background: linear-gradient(135deg, #d8a63e 0%, #9a6e14 100%);
+}
+
+.review-avatar--green {
+  background: linear-gradient(135deg, #1f9954 0%, #116134 100%);
+}
+
+.review-card__name {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  line-height: 1.2;
+}
+
+.review-card__meta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
 }
 
 /* ==========================================================================

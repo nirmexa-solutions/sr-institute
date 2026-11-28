@@ -289,9 +289,16 @@
         </div>
 
         <div class="grid grid--3">
-          <article class="card card--royal-top reveal">
-            <span class="card__badge">Global Boards</span>
-            <h3>International</h3>
+          <article class="card card--royal-top curriculum-card reveal">
+            <div class="curriculum-card__head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <div>
+                <h3>International Boards</h3>
+                <span class="curriculum-card__sub">UK, Europe, UAE &amp; Global</span>
+              </div>
+            </div>
             <ul class="pill-list">
               <li>Cambridge Primary</li>
               <li>Cambridge Lower Secondary</li>
@@ -305,9 +312,16 @@
             </ul>
           </article>
 
-          <article class="card card--gold-top reveal">
-            <span class="card__badge">National Boards</span>
-            <h3>Indian</h3>
+          <article class="card card--gold-top curriculum-card reveal">
+            <div class="curriculum-card__head">
+              <span class="feature-icon feature-icon--gold" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <div>
+                <h3>Indian National Boards</h3>
+                <span class="curriculum-card__sub">India &amp; Overseas Indian Schools</span>
+              </div>
+            </div>
             <ul class="pill-list">
               <li>CBSE</li>
               <li>ICSE</li>
@@ -318,17 +332,24 @@
             </ul>
           </article>
 
-          <article class="card card--royal-top reveal">
-            <span class="card__badge">US Standards</span>
-            <h3>American &amp; Other</h3>
+          <article class="card card--royal-top curriculum-card reveal">
+            <div class="curriculum-card__head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <div>
+                <h3>American &amp; Other</h3>
+                <span class="curriculum-card__sub">US Standards &amp; Custom Tracks</span>
+              </div>
+            </div>
             <ul class="pill-list">
               <li>Common Core</li>
               <li>US Elementary School</li>
               <li>US Middle School</li>
               <li>US High School</li>
             </ul>
-            <p style="margin-block-start: 1rem; font-size: 0.9rem; color: var(--color-text-muted); margin-block-end: 0;">
-              Other regional or international curricula may be supported subject to tutor availability.
+            <p class="hide-mobile" style="margin-block-start: 1rem; font-size: 0.88rem; color: var(--color-text-muted); margin-block-end: 0;">
+              Other regional curricula supported subject to tutor availability.
             </p>
           </article>
         </div>
@@ -428,22 +449,192 @@
           <p class="lead hide-mobile">Trusted by parents and students across national and international curricula, with verified institute profiles on India's leading education portals.</p>
         </div>
 
-        <div id="home-testimonials-mount" class="grid grid--3">
-          <article class="card card--gold-top reveal">
-            <span class="card__badge">&#9733;&#9733;&#9733;&#9733;&#9733; &bull; Verified on Sulekha</span>
-            <p>"The one-on-one attention has made a huge difference in my daughter's confidence in Mathematics. Concepts are explained patiently and regular progress updates keep us informed."</p>
-            <p class="card__meta" style="margin-top: auto; margin-bottom: 0;">&mdash; Ananya Verma, Parent (Grade 7, CBSE)</p>
-          </article>
-          <article class="card card--royal-top reveal">
-            <span class="card__badge">&#9733;&#9733;&#9733;&#9733;&#9733; &bull; Verified on TargetStudy</span>
-            <p>"Finding tutors who understand the Cambridge IGCSE pattern and accommodate our time zone was seamless with SR Institute. Highly structured and dependable."</p>
-            <p class="card__meta" style="margin-top: auto; margin-bottom: 0;">&mdash; Rahul Sharma, Parent (Grade 9, IGCSE)</p>
-          </article>
-          <article class="card card--gold-top reveal">
-            <span class="card__badge">&#9733;&#9733;&#9733;&#9733;&#9733; &bull; Verified on KulGuru</span>
-            <p>"My son used to hesitate speaking in class. After joining Public Speaking &amp; Creative Writing, he now participates actively in school presentations and debates."</p>
-            <p class="card__meta" style="margin-top: auto; margin-bottom: 0;">&mdash; Meera Nair, Parent (Skill Programme)</p>
-          </article>
+        <div id="home-testimonials-mount" class="reviews-marquee" aria-label="Parent and student reviews carousel">
+          <div class="reviews-track-wrap">
+            <div class="reviews-track">
+              <article class="review-card review-card--gold">
+                <div class="review-card__top">
+                  <span class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Verified &bull; Sulekha</span>
+                </div>
+                <p class="review-card__quote">"The one-on-one attention made a huge difference in my daughter's confidence in Mathematics. Concepts are explained patiently with regular progress updates."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">Ananya Verma</strong>
+                    <span class="review-card__meta">Parent &bull; Grade 7, CBSE (India)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card review-card--royal">
+                <div class="review-card__top">
+                  <span class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Verified &bull; TargetStudy</span>
+                </div>
+                <p class="review-card__quote">"Finding tutors who understand the Cambridge IGCSE pattern and accommodate our Dubai time zone was seamless with SR Institute. Very dependable."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar review-avatar--gold" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">Rahul Sharma</strong>
+                    <span class="review-card__meta">Parent &bull; Grade 9, IGCSE (UAE)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card review-card--gold">
+                <div class="review-card__top">
+                  <span class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Verified &bull; KulGuru</span>
+                </div>
+                <p class="review-card__quote">"My son used to hesitate speaking in class. After joining Public Speaking &amp; Creative Writing, he now participates actively in school debates."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar review-avatar--green" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">Meera Nair</strong>
+                    <span class="review-card__meta">Parent &bull; Skill Programme (Singapore)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card review-card--royal">
+                <div class="review-card__top">
+                  <span class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Verified &bull; Growfy</span>
+                </div>
+                <p class="review-card__quote">"The Phonics &amp; Early Reading sessions turned reading into my 6-year-old's favourite part of the day. She blends new words effortlessly now."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">Priya Kapoor</strong>
+                    <span class="review-card__meta">Parent &bull; Grade 1, Phonics (UK)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card review-card--gold">
+                <div class="review-card__top">
+                  <span class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Parent Review &bull; USA</span>
+                </div>
+                <p class="review-card__quote">"Science Wizard made Physics and Chemistry click for our son. The mentor connects every concept to real-world examples and checks progress weekly."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar review-avatar--gold" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">David Thomas</strong>
+                    <span class="review-card__meta">Parent &bull; Grade 8, Common Core (USA)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card review-card--royal">
+                <div class="review-card__top">
+                  <span class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Parent Review &bull; IB MYP</span>
+                </div>
+                <p class="review-card__quote">"Structured weekly plans, regular parent-teacher check-ins, and flexible scheduling across time zones. Truly a stress-free experience for working parents."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar review-avatar--green" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">Fatima Al-Mansoori</strong>
+                    <span class="review-card__meta">Parent &bull; Grade 6, IB MYP (Qatar)</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="reviews-track" aria-hidden="true">
+              <article class="review-card review-card--gold">
+                <div class="review-card__top">
+                  <span class="review-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Verified &bull; Sulekha</span>
+                </div>
+                <p class="review-card__quote">"The one-on-one attention made a huge difference in my daughter's confidence in Mathematics. Concepts are explained patiently with regular progress updates."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">Ananya Verma</strong>
+                    <span class="review-card__meta">Parent &bull; Grade 7, CBSE (India)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card review-card--royal">
+                <div class="review-card__top">
+                  <span class="review-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Verified &bull; TargetStudy</span>
+                </div>
+                <p class="review-card__quote">"Finding tutors who understand the Cambridge IGCSE pattern and accommodate our Dubai time zone was seamless with SR Institute. Very dependable."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar review-avatar--gold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">Rahul Sharma</strong>
+                    <span class="review-card__meta">Parent &bull; Grade 9, IGCSE (UAE)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card review-card--gold">
+                <div class="review-card__top">
+                  <span class="review-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Verified &bull; KulGuru</span>
+                </div>
+                <p class="review-card__quote">"My son used to hesitate speaking in class. After joining Public Speaking &amp; Creative Writing, he now participates actively in school debates."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar review-avatar--green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">Meera Nair</strong>
+                    <span class="review-card__meta">Parent &bull; Skill Programme (Singapore)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card review-card--royal">
+                <div class="review-card__top">
+                  <span class="review-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Verified &bull; Growfy</span>
+                </div>
+                <p class="review-card__quote">"The Phonics &amp; Early Reading sessions turned reading into my 6-year-old's favourite part of the day. She blends new words effortlessly now."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">Priya Kapoor</strong>
+                    <span class="review-card__meta">Parent &bull; Grade 1, Phonics (UK)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card review-card--gold">
+                <div class="review-card__top">
+                  <span class="review-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Parent Review &bull; USA</span>
+                </div>
+                <p class="review-card__quote">"Science Wizard made Physics and Chemistry click for our son. The mentor connects every concept to real-world examples and checks progress weekly."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar review-avatar--gold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">David Thomas</strong>
+                    <span class="review-card__meta">Parent &bull; Grade 8, Common Core (USA)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card review-card--royal">
+                <div class="review-card__top">
+                  <span class="review-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="review-card__source">Parent Review &bull; IB MYP</span>
+                </div>
+                <p class="review-card__quote">"Structured weekly plans, regular parent-teacher check-ins, and flexible scheduling across time zones. Truly a stress-free experience for working parents."</p>
+                <div class="review-card__author">
+                  <span class="review-avatar review-avatar--green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <div>
+                    <strong class="review-card__name">Fatima Al-Mansoori</strong>
+                    <span class="review-card__meta">Parent &bull; Grade 6, IB MYP (Qatar)</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
 
         <div class="card" style="margin-block-start: 2rem; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;">

@@ -25,7 +25,7 @@
   <circle cx="200" cy="135" r="115" fill="url(#mc-glow)"/>
   <g transform="translate(36 44)" filter="url(#mc-shadow)">
     <rect width="54" height="54" rx="14" fill="#1a469b"/>
-    <text x="27" y="36" text-anchor="middle" fill="#ffd86b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="26">&pi;</text>
+    <text x="27" y="36" text-anchor="middle" fill="#ffd86b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="26">&#960;</text>
   </g>
   <g transform="translate(310 42)" filter="url(#mc-shadow)">
     <circle cx="24" cy="24" r="24" fill="url(#mc-trophy)"/>
@@ -33,11 +33,11 @@
   </g>
   <g transform="translate(40 156) rotate(-8)" filter="url(#mc-shadow)">
     <rect width="68" height="36" rx="10" fill="#ffffff"/>
-    <text x="34" y="24" text-anchor="middle" fill="#1a469b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="15">a&sup2;+b&sup2;</text>
+    <text x="34" y="24" text-anchor="middle" fill="#1a469b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="15">a&#178;+b&#178;</text>
   </g>
   <g transform="translate(314 152) rotate(10)" filter="url(#mc-shadow)">
     <rect width="44" height="44" rx="12" fill="#0b1f44"/>
-    <text x="22" y="30" text-anchor="middle" fill="#ffd86b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="22">&times;</text>
+    <text x="22" y="30" text-anchor="middle" fill="#ffd86b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="22">&#215;</text>
   </g>
   <path d="M114 48l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c89b3c"/>
   <circle cx="288" cy="112" r="4" fill="#1a469b" opacity="0.45"/>
