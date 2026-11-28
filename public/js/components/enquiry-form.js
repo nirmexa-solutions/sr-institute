@@ -1,4 +1,4 @@
-﻿import { getSiteConfig } from '../core/config.js';
+import { getSiteConfig } from '../core/config.js';
 import { trackConversion } from '../core/analytics.js';
 import { COUNTRIES, filterCountries, getTimeZoneForCountry } from '../core/countries.js';
 
@@ -188,6 +188,7 @@ export function mountEnquiryForm(container, options = {}) {
             <option value="Math Champ (50 Sessions)">Signature: Math Champ (50 Sessions)</option>
             <option value="Public Speaking & Creative Writing (50 Sessions)">Signature: Public Speaking &amp; Creative Writing</option>
             <option value="Science Wizard (50 Sessions)">Signature: Science Wizard (50 Sessions)</option>
+            <option value="Phonics & Early Reading Mastery (KG - Grade 3)">Signature: Phonics &amp; Early Reading (KG &ndash; Grade 3)</option>
             <option value="Mathematics Tutoring">Academic Tutoring: Mathematics</option>
             <option value="English & Communication Tutoring">Academic Tutoring: English &amp; Communication</option>
             <option value="Science (Physics / Chemistry / Biology)">Academic Tutoring: Science</option>
