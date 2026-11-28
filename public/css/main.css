@@ -1256,6 +1256,7 @@ dialog.sr-dialog::backdrop {
 .boards-track {
   display: flex;
   flex-shrink: 0;
+  min-width: max-content;
   align-items: center;
   gap: 1rem;
   padding-inline-end: 1rem;
@@ -1316,25 +1317,6 @@ dialog.sr-dialog::backdrop {
   line-height: 1.25;
   color: var(--color-text-muted);
   white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .boards-marquee {
-    flex-wrap: wrap;
-    justify-content: center;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .boards-track {
-    animation: none;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .boards-track[aria-hidden="true"] {
-    display: none;
-  }
 }
 
 /* ==========================================================================
