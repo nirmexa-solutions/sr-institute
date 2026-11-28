@@ -1,5 +1,16 @@
 import { getSiteConfig } from '../core/config.js';
 import { trackConversion } from '../core/analytics.js';
+import { COUNTRIES, filterCountries, getTimeZoneForCountry } from '../core/countries.js';
+
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[ch]);
+}
 
 let announcerEl = null;
 let announceTimer = null;
@@ -108,20 +119,23 @@ export function mountEnquiryForm(container, options = {}) {
       <div class="form-row form-row--2">
         <div class="field">
           <label for="${p}-country">Country <span class="required-mark" aria-hidden="true">*</span></label>
-          <input type="text" id="${p}-country" name="country" list="${p}-countries" required autocomplete="country-name" placeholder="e.g. UAE, UK, USA, India, Singapore" data-error="${p}-country-err">
-          <datalist id="${p}-countries">
-            <option value="United Arab Emirates (UAE)">
-            <option value="Saudi Arabia">
-            <option value="Qatar">
-            <option value="United Kingdom">
-            <option value="United States">
-            <option value="Singapore">
-            <option value="Australia">
-            <option value="New Zealand">
-            <option value="India">
-            <option value="Canada">
-          </datalist>
-          <div id="${p}-country-err" class="error-msg">Error: Please enter your country.</div>
+          <div class="country-picker">
+            <input
+              type="text"
+              id="${p}-country"
+              name="country"
+              required
+              role="combobox"
+              aria-expanded="false"
+              aria-autocomplete="list"
+              aria-controls="${p}-country-list"
+              autocomplete="off"
+              placeholder="Search or select country (e.g. UAE, UK, India)"
+              data-error="${p}-country-err"
+            >
+            <ul id="${p}-country-list" class="country-picker__list" role="listbox" hidden></ul>
+          </div>
+          <div id="${p}-country-err" class="error-msg">Error: Please select or enter your country.</div>
         </div>
 
         <div class="field">
@@ -198,8 +212,24 @@ export function mountEnquiryForm(container, options = {}) {
         </fieldset>
 
         <div class="field">
-          <label for="${p}-timezone">Preferred Time Zone <span class="required-mark" aria-hidden="true">*</span></label>
-          <input type="text" id="${p}-timezone" name="timezone" required placeholder="e.g. GST (Dubai), GMT (UK), EST, SGT, IST" data-error="${p}-tz-err">
+          <label for="${p}-timezone">
+            Preferred Time Zone <span class="required-mark" aria-hidden="true">*</span>
+            <span id="${p}-tz-badge" class="tz-auto-badge" hidden>Auto-selected</span>
+          </label>
+          <input type="text" id="${p}-timezone" name="timezone" list="${p}-tz-options" required placeholder="Auto-fills on country selection (or type yours)" data-error="${p}-tz-err">
+          <datalist id="${p}-tz-options">
+            <option value="GST (Dubai / Abu Dhabi, UTC+4)">
+            <option value="IST (India Standard Time, UTC+5:30)">
+            <option value="GMT / BST (London, UTC+0/+1)">
+            <option value="EST (New York, UTC-5)">
+            <option value="CST (Chicago, UTC-6)">
+            <option value="PST (Los Angeles, UTC-8)">
+            <option value="AST (Riyadh / Doha, UTC+3)">
+            <option value="SGT (Singapore, UTC+8)">
+            <option value="AEST (Sydney / Melbourne, UTC+10)">
+            <option value="NZST (Auckland, UTC+12)">
+            <option value="CET (Central Europe, UTC+1)">
+          </datalist>
           <div id="${p}-tz-err" class="error-msg">Error: Please enter your preferred time zone.</div>
         </div>
       </div>
@@ -254,6 +284,134 @@ export function mountEnquiryForm(container, options = {}) {
     courseSelect.value = defaultCourse;
   }
 
+  // Searchable Country Picker + Automatic Time Zone Selection
+  const countryInput = document.getElementById(`${p}-country`);
+  const countryList = document.getElementById(`${p}-country-list`);
+  const tzInput = document.getElementById(`${p}-timezone`);
+  const tzBadge = document.getElementById(`${p}-tz-badge`);
+  let activeIdx = -1;
+
+  function applyCountryTimezone(countryName, explicitTz) {
+    const tz = explicitTz || getTimeZoneForCountry(countryName);
+    if (tz && tzInput) {
+      tzInput.value = tz;
+      tzInput.setAttribute('aria-invalid', 'false');
+      tzInput.classList.remove('user-invalid-fallback');
+      tzInput.classList.add('user-valid-fallback');
+      if (tzBadge) tzBadge.hidden = false;
+    }
+  }
+
+  function renderCountryOptions(items) {
+    activeIdx = -1;
+    if (!items.length) {
+      countryList.innerHTML = '<li class="country-picker__option" style="cursor:default;color:var(--color-text-muted);">Type your country name &amp; time zone below</li>';
+      countryList.hidden = false;
+      countryInput.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    countryList.innerHTML = items
+      .map(
+        (c, i) => `
+          <li class="country-picker__option" role="option" data-index="${i}" data-name="${escapeHtml(c.name)}" data-tz="${escapeHtml(c.timezone)}">
+            <span>${escapeHtml(c.name)}</span>
+            <span class="country-picker__tz">${escapeHtml(c.timezone.split(' ')[0])}</span>
+          </li>`
+      )
+      .join('');
+    countryList.hidden = false;
+    countryInput.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeCountryList() {
+    countryList.hidden = true;
+    countryInput.setAttribute('aria-expanded', 'false');
+    activeIdx = -1;
+  }
+
+  function selectCountryOption(name, tz) {
+    countryInput.value = name;
+    countryInput.setAttribute('aria-invalid', 'false');
+    countryInput.classList.remove('user-invalid-fallback');
+    countryInput.classList.add('user-valid-fallback');
+    applyCountryTimezone(name, tz);
+    closeCountryList();
+    saveDraft();
+  }
+
+  countryInput.addEventListener('focus', () => renderCountryOptions(filterCountries(countryInput.value)));
+  countryInput.addEventListener('input', () => {
+    renderCountryOptions(filterCountries(countryInput.value));
+    const matched = COUNTRIES.find((c) => c.name.toLowerCase() === countryInput.value.trim().toLowerCase());
+    if (matched) applyCountryTimezone(matched.name, matched.timezone);
+  });
+
+  countryInput.addEventListener('keydown', (e) => {
+    const opts = countryList.querySelectorAll('.country-picker__option[data-name]');
+    if (!opts.length || countryList.hidden) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIdx = (activeIdx + 1) % opts.length;
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx = (activeIdx - 1 + opts.length) % opts.length;
+    } else if (e.key === 'Enter' && activeIdx >= 0) {
+      e.preventDefault();
+      const chosen = opts[activeIdx];
+      selectCountryOption(chosen.dataset.name, chosen.dataset.tz);
+      return;
+    } else if (e.key === 'Escape') {
+      closeCountryList();
+      return;
+    } else {
+      return;
+    }
+    opts.forEach((o, idx) => o.classList.toggle('is-active', idx === activeIdx));
+    opts[activeIdx]?.scrollIntoView({ block: 'nearest' });
+  });
+
+  countryList.addEventListener('pointerdown', (e) => {
+    const opt = e.target.closest('.country-picker__option[data-name]');
+    if (!opt) return;
+    e.preventDefault();
+    selectCountryOption(opt.dataset.name, opt.dataset.tz);
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!form.contains(e.target)) closeCountryList();
+  });
+
+  tzInput.addEventListener('input', () => {
+    if (tzBadge) tzBadge.hidden = true;
+  });
+
+  // Zero-data-loss local draft persistence
+  const DRAFT_KEY = 'sr_enquiry_draft_v1';
+  const draftFields = ['parentName', 'studentName', 'country', 'grade', 'curriculum', 'subjectOrCourse', 'timezone', 'whatsappNumber', 'email', 'additionalRequirements'];
+
+  function saveDraft() {
+    try {
+      const draft = {};
+      draftFields.forEach((name) => {
+        const el = form.elements.namedItem(name);
+        if (el && 'value' in el) draft[name] = el.value;
+      });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {}
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      draftFields.forEach((name) => {
+        const el = form.elements.namedItem(name);
+        if (el && 'value' in el && !el.value && saved[name]) {
+          el.value = saved[name];
+        }
+      });
+    }
+  } catch {}
+
   form.querySelectorAll('input, select, textarea').forEach((el) => {
     if (el.type !== 'hidden') el.setAttribute('aria-invalid', 'false');
   });
@@ -279,7 +437,10 @@ export function mountEnquiryForm(container, options = {}) {
       e.target.classList.toggle('user-valid-fallback', !invalid);
     }
     if (e.target.hasAttribute('aria-invalid')) syncAria(e.target);
+    saveDraft();
   });
+
+  form.addEventListener('change', saveDraft);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -331,12 +492,14 @@ export function mountEnquiryForm(container, options = {}) {
       const formEndpoint = config?.contact?.staticFormEndpoint?.trim();
       let referenceCode = `SR-${Date.now().toString(36).toUpperCase()}`;
 
-      // Primary: Serverless WhatsApp & Enquiry endpoint (/api/enquiries)
+      // Primary: Serverless Enquiry endpoint (Google Sheets + WhatsApp + optional alerts)
       let apiRes;
       try {
         apiRes = await fetch('/api/enquiries', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          keepalive: true,
+          signal: AbortSignal.timeout(10000),
           body: JSON.stringify(payload)
         });
       } catch {
@@ -350,24 +513,40 @@ export function mountEnquiryForm(container, options = {}) {
         await fetch(formEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          keepalive: true,
           body: JSON.stringify(payload)
         });
       }
 
       trackConversion('enquiry_submit', { programme: payload.subjectOrCourse });
+      try { localStorage.removeItem(DRAFT_KEY); } catch {}
 
       statusBox.hidden = false;
-      statusBox.className = 'form-status form-status--success';
+      statusBox.className = 'form-status';
+      statusBox.style.padding = '0';
       statusBox.innerHTML = `
-        <p style="margin-block-end: 0.35rem; font-size: 1.08rem;">
-          <strong>Form Submitted! We will contact you soon.</strong>
-        </p>
-        <p style="margin-block-end: 0;">
-          Thank you, ${payload.parentName}. Our academic counsellor will reach out to you shortly on <strong>${payload.whatsappNumber}</strong>. (Ref: <code>${referenceCode}</code>)
-        </p>
+        <div class="form-success-card">
+          <div class="form-success-card__head">
+            <span class="form-success-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <div>
+              <strong style="font-size: 1.08rem; display: block; color: var(--color-success);">Form Submitted! We will contact you soon.</strong>
+              <span style="font-size: 0.9rem; color: var(--color-text-muted);">Thank you, ${escapeHtml(payload.parentName)}. Our academic counsellor will reach out on <strong>${escapeHtml(payload.whatsappNumber)}</strong>.</span>
+            </div>
+          </div>
+          <div class="form-success-card__meta">
+            <span><strong>Student:</strong> ${escapeHtml(payload.studentName)} (${escapeHtml(payload.grade)})</span>
+            <span><strong>Programme:</strong> ${escapeHtml(payload.subjectOrCourse)}</span>
+            <span><strong>Ref:</strong> <code>${escapeHtml(referenceCode)}</code></span>
+          </div>
+        </div>
       `;
 
       form.reset();
+      if (tzBadge) tzBadge.hidden = true;
     } catch {
       statusBox.hidden = false;
       statusBox.className = 'form-status form-status--error';

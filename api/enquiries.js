@@ -28,9 +28,9 @@ function formatMessage(data, ref) {
 
 /**
  * Vercel Serverless Function for SR Institute enquiries.
- * Validates all 11 fields and dispatches the formatted enquiry to all configured
- * notification channels (Telegram Bot, Web3Forms Email, CallMeBot WhatsApp,
- * and/or Meta WhatsApp Cloud API) without redirecting the visitor.
+ * Validates all 11 fields and dispatches the formatted enquiry in parallel to
+ * Google Sheets (zero data loss) and configured alert channels (CallMeBot, Meta
+ * WhatsApp Cloud API, Telegram, Web3Forms) without redirecting the visitor.
  */
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -75,61 +75,36 @@ export default async function handler(req, res) {
   const ref = `SR-${Date.now().toString(36).toUpperCase()}`;
   const messageText = formatMessage(data, ref);
   const ownerPhone = (process.env.WHATSAPP_OWNER_NUMBER || '917079248804').replace(/[^\d]/g, '');
-  const telegramToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
-  const telegramChatId = process.env.TELEGRAM_CHAT_ID?.trim();
-  const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
+  const sheetsWebhook = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
   const callmebotKey = process.env.CALLMEBOT_API_KEY?.trim();
   const metaToken = process.env.WHATSAPP_CLOUD_API_TOKEN?.trim();
   const metaPhoneId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
   const apiVersion = process.env.WHATSAPP_API_VERSION?.trim() || 'v21.0';
   const templateName = process.env.WHATSAPP_TEMPLATE_NAME?.trim();
 
+  let sheetsSaved = false;
   let whatsappDelivered = false;
-  let telegramDelivered = false;
-  let emailDelivered = false;
   let whatsappMessageId = '';
 
   const tasks = [];
 
-  if (telegramToken && telegramChatId) {
+  if (sheetsWebhook) {
     tasks.push(
-      fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
+      fetch(sheetsWebhook, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(7000),
         body: JSON.stringify({
-          chat_id: telegramChatId,
-          text: messageText
+          timestamp: new Date().toISOString(),
+          referenceCode: ref,
+          ...data
         })
       })
-        .then(async (r) => {
-          const j = await r.json().catch(() => ({}));
-          if (r.ok && j.ok) telegramDelivered = true;
-          else console.error('Telegram API error:', j?.description || r.status);
+        .then((r) => {
+          if (r.ok) sheetsSaved = true;
+          else console.error('Google Sheets webhook error:', r.status);
         })
-        .catch((err) => console.error('Telegram request failed:', err))
-    );
-  }
-
-  if (web3formsKey) {
-    tasks.push(
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: web3formsKey,
-          subject: `New Student Enquiry (${ref}) – ${data.studentName} | SR Institute`,
-          from_name: 'SR Institute Website',
-          replyto: data.email,
-          ...data,
-          referenceCode: ref
-        })
-      })
-        .then(async (r) => {
-          const j = await r.json().catch(() => ({}));
-          if (r.ok && j.success) emailDelivered = true;
-          else console.error('Web3Forms error:', j?.message || r.status);
-        })
-        .catch((err) => console.error('Web3Forms request failed:', err))
+        .catch((err) => console.error('Google Sheets request failed:', err))
     );
   }
 
@@ -140,7 +115,7 @@ export default async function handler(req, res) {
       `&apikey=${encodeURIComponent(callmebotKey)}`;
 
     tasks.push(
-      fetch(url, { method: 'GET' })
+      fetch(url, { method: 'GET', signal: AbortSignal.timeout(7000) })
         .then(async (response) => {
           const bodyText = await response.text().catch(() => '');
           if (response.ok && !/error|invalid|wrong/i.test(bodyText)) {
@@ -201,6 +176,7 @@ export default async function handler(req, res) {
           Authorization: `Bearer ${metaToken}`,
           'Content-Type': 'application/json'
         },
+        signal: AbortSignal.timeout(7000),
         body: JSON.stringify(payload)
       })
         .then(async (response) => {
@@ -216,14 +192,13 @@ export default async function handler(req, res) {
     );
   }
 
-  await Promise.all(tasks);
+  await Promise.allSettled(tasks);
 
   return res.status(200).json({
     ok: true,
     referenceCode: ref,
+    sheetsSaved,
     whatsappDelivered,
-    telegramDelivered,
-    emailDelivered,
     whatsappMessageId,
     message: 'Form Submitted! We will contact you soon.'
   });

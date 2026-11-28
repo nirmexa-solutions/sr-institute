@@ -1046,6 +1046,96 @@ p {
   border: 1px solid #f2b4b0;
 }
 
+.country-picker {
+  position: relative;
+}
+
+.country-picker__list {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline: 0;
+  z-index: 40;
+  max-height: 230px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-royal);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+.country-picker__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.country-picker__option:hover,
+.country-picker__option.is-active {
+  background-color: var(--color-royal-soft);
+  color: var(--color-royal-dark);
+}
+
+.country-picker__tz {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.tz-auto-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-success);
+  margin-inline-start: 0.4rem;
+}
+
+.form-success-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.35rem 1.45rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #eaf6ee 0%, #f4fbf6 100%);
+  border: 1.5px solid #8fd1a6;
+  color: var(--color-heading);
+}
+
+.form-success-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.form-success-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.form-success-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(27, 110, 56, 0.2);
+  font-size: 0.88rem;
+}
+
 /* ==========================================================================
    Modal Dialog (Modern Web Guidance: dialog, light-dismiss-a-dialog)
    ========================================================================== */
