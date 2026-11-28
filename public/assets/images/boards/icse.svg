@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ICSE Emblem">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#1a469b" stroke="#c89b3c" stroke-width="2.5"/>
+  <path d="M20 22h24v4H20zm0 8h24v3H20zm0 7h18v3H20z" fill="#ffffff" opacity="0.92"/>
+  <circle cx="44" cy="42" r="7" fill="#c89b3c"/>
+  <path d="M41 42l2 2 4-4" fill="none" stroke="#0b1f44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="54" text-anchor="middle" fill="#c89b3c" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1">ICSE</text>
+</svg>

@@ -9,16 +9,9 @@ export async function initFooter() {
 
   const config = await getSiteConfig();
   const email = config?.contact?.email?.trim();
-  const phone = config?.contact?.phoneDisplay?.trim() || '+91 70792 48804';
   const address =
     config?.contact?.address ||
     'Near Fountain Chowk, Main Ring Road, Dehradun, Uttarakhand – 248001';
-  const listings = config?.verifiedListings || {
-    sulekha: 'https://www.sulekha.com/sr-institute-dehradun-g-p-o-dehradun-contact-address',
-    targetstudy: 'https://targetstudy.com/coaching/36455/sr-institute/',
-    kulguru: 'https://www.kulguru.com/coaching-institute/sr-institute-vabqgnwl/videos',
-    growfy: 'https://growfy.in/listings/s-r-institute-dehradun-2026-04-14-17-06-32'
-  };
 
   mount.innerHTML = `
     <footer class="site-footer">
@@ -65,14 +58,10 @@ export async function initFooter() {
           </div>
 
           <div>
-            <h3>Verified Listings &amp; Legal</h3>
+            <h3>Policies &amp; Support</h3>
             <ul class="footer-links">
-              <li><a href="tel:${phone.replace(/[^+\d]/g, '')}">${phone}</a></li>
               ${email ? `<li><a href="mailto:${email}">${email}</a></li>` : ''}
-              <li><a href="${listings.targetstudy}" target="_blank" rel="noopener noreferrer">TargetStudy Profile &rarr;</a></li>
-              <li><a href="${listings.sulekha}" target="_blank" rel="noopener noreferrer">Sulekha Listing &rarr;</a></li>
-              <li><a href="${listings.kulguru}" target="_blank" rel="noopener noreferrer">KulGuru Profile &rarr;</a></li>
-              <li><a href="${listings.growfy}" target="_blank" rel="noopener noreferrer">Growfy Listing &rarr;</a></li>
+              <li><a href="/contact.html">Book a Free Demo</a></li>
               <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
               <li><a href="/legal/terms-and-conditions.html">Terms &amp; Conditions</a></li>
               <li><a href="/legal/refund-policy.html">Cancellation &amp; Refund Policy</a></li>

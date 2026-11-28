@@ -90,10 +90,6 @@ export function mountEnquiryForm(container, options = {}) {
   container.innerHTML = `
     <form class="enquiry-form" id="${p}-form" novalidate>
       <input type="hidden" name="source" value="${source}">
-      <div class="visually-hidden" aria-hidden="true">
-        <label for="${p}-website">Leave this empty</label>
-        <input type="text" id="${p}-website" name="website_url" tabindex="-1" autocomplete="off">
-      </div>
 
       <div class="form-row form-row--2">
         <div class="field">
@@ -238,6 +234,11 @@ export function mountEnquiryForm(container, options = {}) {
       <div id="${p}-consent-err" class="error-msg">Error: Parental or guardian consent is required.</div>
 
       <div id="${p}-status" class="form-status" hidden role="status" aria-live="polite"></div>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="${p}-website">Website</label>
+        <input type="text" id="${p}-website" name="website_url" tabindex="-1" autocomplete="off">
+      </div>
 
       <div>
         <button type="submit" class="btn btn--primary" id="${p}-submit">

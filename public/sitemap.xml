@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://srinstitute.example/index.html</loc><priority>1.0</priority></url>
-  <url><loc>https://srinstitute.example/about.html</loc><priority>0.8</priority></url>
-  <url><loc>https://srinstitute.example/tutoring.html</loc><priority>0.9</priority></url>
-  <url><loc>https://srinstitute.example/courses.html</loc><priority>0.9</priority></url>
-  <url><loc>https://srinstitute.example/courses/math-champ.html</loc><priority>0.9</priority></url>
-  <url><loc>https://srinstitute.example/courses/public-speaking-creative-writing.html</loc><priority>0.9</priority></url>
-  <url><loc>https://srinstitute.example/courses/science-wizard.html</loc><priority>0.9</priority></url>
-  <url><loc>https://srinstitute.example/curricula.html</loc><priority>0.9</priority></url>
-  <url><loc>https://srinstitute.example/tutors.html</loc><priority>0.8</priority></url>
-  <url><loc>https://srinstitute.example/how-it-works.html</loc><priority>0.8</priority></url>
-  <url><loc>https://srinstitute.example/testimonials.html</loc><priority>0.7</priority></url>
-  <url><loc>https://srinstitute.example/contact.html</loc><priority>0.9</priority></url>
-  <url><loc>https://srinstitute.example/legal/privacy-policy.html</loc><priority>0.4</priority></url>
-  <url><loc>https://srinstitute.example/legal/terms-and-conditions.html</loc><priority>0.4</priority></url>
-  <url><loc>https://srinstitute.example/legal/refund-policy.html</loc><priority>0.4</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/index.html</loc><priority>1.0</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/about.html</loc><priority>0.8</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/tutoring.html</loc><priority>0.9</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/courses.html</loc><priority>0.9</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/courses/math-champ.html</loc><priority>0.9</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/courses/public-speaking-creative-writing.html</loc><priority>0.9</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/courses/science-wizard.html</loc><priority>0.9</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/curricula.html</loc><priority>0.9</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/tutors.html</loc><priority>0.8</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/how-it-works.html</loc><priority>0.8</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/testimonials.html</loc><priority>0.7</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/contact.html</loc><priority>0.9</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/legal/privacy-policy.html</loc><priority>0.4</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/legal/terms-and-conditions.html</loc><priority>0.4</priority></url>
+  <url><loc>https://srinstitutenirm.vercel.app/legal/refund-policy.html</loc><priority>0.4</priority></url>
 </urlset>

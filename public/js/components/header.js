@@ -23,7 +23,7 @@ export function initHeader() {
     <header class="site-header" id="site-header">
       <div class="container header-inner" id="header-inner">
         <a class="site-logo" href="/index.html" aria-label="SR Institute Home">
-          <img class="site-logo__img" src="/assets/images/sr-logo-white.png" alt="SR Institute logo" width="46" height="42">
+          <img class="site-logo__img" src="/assets/images/sr-logo-white.png" alt="SR Institute logo" width="50" height="46">
           <span class="site-logo__text">
             <span class="site-logo__name">SR INSTITUTE</span>
             <span class="site-logo__tagline">Learn Beyond Boundaries</span>

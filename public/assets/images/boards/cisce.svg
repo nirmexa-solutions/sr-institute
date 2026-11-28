@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CISCE Emblem">
+  <circle cx="32" cy="32" r="30" fill="#133578" stroke="#c89b3c" stroke-width="2.5"/>
+  <path d="M18 39c4-10 24-10 28 0" fill="none" stroke="#c89b3c" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="32" cy="23" r="6" fill="#c89b3c"/>
+  <text x="32" y="51" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.8">CISCE</text>
+</svg>
