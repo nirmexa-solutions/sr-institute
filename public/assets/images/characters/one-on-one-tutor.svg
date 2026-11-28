@@ -1,36 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none" role="img" aria-label="One-on-One Online Tutor and Student character illustration">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" fill="none" role="img" aria-label="One-on-One Online Tutor and Student character illustration">
   <defs>
-    <linearGradient id="bg-1on1" x1="0" y1="0" x2="360" y2="180" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#eef4ff"/>
-      <stop offset="100%" stop-color="#f8faff"/>
+    <linearGradient id="o1-bg" x1="0" y1="0" x2="400" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8f0ff"/>
+      <stop offset="100%" stop-color="#f7faff"/>
     </linearGradient>
+    <filter id="o1-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0b1f44" flood-opacity="0.12"/>
+    </filter>
   </defs>
-  <rect width="360" height="180" rx="18" fill="url(#bg-1on1)"/>
-  <circle cx="84" cy="94" r="56" fill="#ffffff" opacity="0.85"/>
-  <circle cx="272" cy="94" r="56" fill="#ffffff" opacity="0.85"/>
-
-  <!-- Mentor Character (Left) -->
-  <path d="M52 152c0-24 14-36 32-36s32 12 32 36H52z" fill="#1a469b"/>
-  <circle cx="84" cy="84" r="24" fill="#f7cfb0"/>
-  <path d="M60 80c2-18 12-27 24-27s22 9 24 27c-6-8-14-12-24-12s-18 4-24 12z" fill="#0b1f44"/>
-  <circle cx="75" cy="84" r="3" fill="#0b1f44"/>
-  <circle cx="93" cy="84" r="3" fill="#0b1f44"/>
-  <path d="M76 96c4 5 12 5 16 0" stroke="#9e3b2e" stroke-width="2.5" stroke-linecap="round"/>
-
-  <!-- Live Connection / Star Bridge -->
-  <path d="M132 90h96" stroke="#c89b3c" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
-  <circle cx="180" cy="90" r="18" fill="#0b1f44"/>
-  <path d="M180 79l3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1z" fill="#f2c94c"/>
-
-  <!-- Student Character (Right) -->
-  <path d="M240 152c0-24 14-36 32-36s32 12 32 36h-64z" fill="#c89b3c"/>
-  <circle cx="272" cy="84" r="24" fill="#fbd1b2"/>
-  <path d="M248 80c2-18 12-27 24-27s22 9 24 27c-6-8-14-12-24-12s-18 4-24 12z" fill="#222e50"/>
-  <circle cx="263" cy="84" r="3" fill="#0b1f44"/>
-  <circle cx="281" cy="84" r="3" fill="#0b1f44"/>
-  <path d="M264 96c4 5 12 5 16 0" stroke="#9e3b2e" stroke-width="2.5" stroke-linecap="round"/>
-
-  <!-- Badge Pill -->
-  <rect x="134" y="138" width="92" height="24" rx="12" fill="#1a469b"/>
-  <text x="180" y="154" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="11">LIVE 1-ON-1</text>
+  <rect width="400" height="180" rx="18" fill="url(#o1-bg)"/>
+  <g transform="translate(26 20)" filter="url(#o1-shadow)">
+    <rect width="128" height="140" rx="16" fill="#ffffff"/>
+    <circle cx="64" cy="58" r="34" fill="#eef4ff"/>
+    <path d="M36 126c0-20 12-30 28-30s28 10 28 30H36z" fill="#1a469b"/>
+    <circle cx="64" cy="56" r="22" fill="#f7cfb2"/>
+    <path d="M42 52c2-17 11-25 22-25s20 8 22 25c-5-8-13-11-22-11s-17 3-22 11z" fill="#0b1f44"/>
+    <circle cx="56" cy="56" r="2.8" fill="#0b1f44"/>
+    <circle cx="72" cy="56" r="2.8" fill="#0b1f44"/>
+    <path d="M57 67c4 4.5 10 4.5 14 0" stroke="#9e3b2e" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(246 20)" filter="url(#o1-shadow)">
+    <rect width="128" height="140" rx="16" fill="#ffffff"/>
+    <circle cx="64" cy="58" r="34" fill="#fff7e2"/>
+    <path d="M36 126c0-20 12-30 28-30s28 10 28 30H36z" fill="#c89b3c"/>
+    <circle cx="64" cy="56" r="22" fill="#fbd3b6"/>
+    <path d="M42 52c2-17 11-25 22-25s20 8 22 25c-5-8-13-11-22-11s-17 3-22 11z" fill="#232c4d"/>
+    <circle cx="56" cy="56" r="2.8" fill="#0b1f44"/>
+    <circle cx="72" cy="56" r="2.8" fill="#0b1f44"/>
+    <path d="M57 67c4 4.5 10 4.5 14 0" stroke="#9e3b2e" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <path d="M158 84h84" stroke="#c89b3c" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <g transform="translate(154 58)" filter="url(#o1-shadow)">
+    <rect width="92" height="52" rx="14" fill="#0b1f44"/>
+    <circle cx="24" cy="20" r="5" fill="#25D366"/>
+    <text x="54" y="24" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="11">LIVE</text>
+    <text x="46" y="40" text-anchor="middle" fill="#ffd86b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="10">1-ON-1 FOCUS</text>
+  </g>
 </svg>

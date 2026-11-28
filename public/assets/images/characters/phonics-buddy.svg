@@ -1,75 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none" role="img" aria-label="Phonics and Early Reading friendly character illustration">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none" role="img" aria-label="Phonics and Early Reading friendly character illustration">
   <defs>
-    <linearGradient id="bg-ph" x1="0" y1="0" x2="320" y2="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#eef4ff"/>
-      <stop offset="100%" stop-color="#fff8e8"/>
+    <linearGradient id="ph-bg" x1="0" y1="0" x2="400" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#edf4ff"/>
+      <stop offset="55%" stop-color="#f7f9ff"/>
+      <stop offset="100%" stop-color="#fff6e3"/>
     </linearGradient>
-    <linearGradient id="shirt-ph" x1="115" y1="150" x2="205" y2="235" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1a469b"/>
-      <stop offset="100%" stop-color="#0b1f44"/>
+    <radialGradient id="ph-glow" cx="50%" cy="52%" r="44%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ph-hoodie" x1="140" y1="160" x2="260" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2557b8"/>
+      <stop offset="100%" stop-color="#0f2c6b"/>
     </linearGradient>
-    <linearGradient id="gold-ph" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f2c94c"/>
+    <linearGradient id="ph-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd86b"/>
       <stop offset="100%" stop-color="#c89b3c"/>
     </linearGradient>
+    <filter id="ph-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0b1f44" flood-opacity="0.12"/>
+    </filter>
   </defs>
-
-  <rect width="320" height="260" rx="22" fill="url(#bg-ph)"/>
-  <circle cx="160" cy="135" r="95" fill="#ffffff" opacity="0.72"/>
-  <circle cx="58" cy="52" r="18" fill="#dbe8ff"/>
-  <circle cx="268" cy="204" r="24" fill="#fdecc8"/>
-
-  <!-- Floating ABC Letter Blocks -->
-  <g transform="translate(36 68) rotate(-10)">
-    <rect width="42" height="42" rx="10" fill="#1a469b"/>
-    <rect x="3" y="3" width="36" height="36" rx="8" fill="#2557b8"/>
-    <text x="21" y="29" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="22">A</text>
+  <rect width="400" height="260" rx="20" fill="url(#ph-bg)"/>
+  <circle cx="200" cy="136" r="115" fill="url(#ph-glow)"/>
+  <g fill="#1a469b" opacity="0.12">
+    <circle cx="34" cy="34" r="3"/><circle cx="52" cy="34" r="3"/><circle cx="34" cy="52" r="3"/>
+    <circle cx="366" cy="212" r="3"/><circle cx="348" cy="212" r="3"/><circle cx="366" cy="194" r="3"/>
   </g>
-  <g transform="translate(236 48) rotate(12)">
-    <rect width="40" height="40" rx="10" fill="url(#gold-ph)"/>
-    <text x="20" y="28" text-anchor="middle" fill="#0b1f44" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="21">B</text>
+  <g transform="translate(38 56) rotate(-11)" filter="url(#ph-shadow)">
+    <rect width="48" height="48" rx="12" fill="#1a469b"/>
+    <rect x="4" y="4" width="40" height="36" rx="9" fill="#2b63d1"/>
+    <text x="24" y="30" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="22">A</text>
   </g>
-  <g transform="translate(248 136) rotate(-8)">
-    <rect width="38" height="38" rx="10" fill="#1b8a4b"/>
-    <text x="19" y="26" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="20">C</text>
+  <g transform="translate(306 44) rotate(10)" filter="url(#ph-shadow)">
+    <rect width="46" height="46" rx="12" fill="#b88928"/>
+    <rect x="3" y="3" width="40" height="36" rx="9" fill="url(#ph-gold)"/>
+    <text x="23" y="29" text-anchor="middle" fill="#0b1f44" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="21">B</text>
   </g>
-
-  <!-- Sound waves / sparkles -->
-  <path d="M92 64c8-6 18-6 26 0" stroke="#c89b3c" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M98 53c5-4 11-4 16 0" stroke="#1a469b" stroke-width="3" stroke-linecap="round"/>
-  <path d="M62 152l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#c89b3c"/>
-  <circle cx="222" cy="110" r="4.5" fill="#c89b3c"/>
-
-  <!-- Character Body -->
-  <path d="M110 232c0-36 22-56 50-56s50 20 50 56H110z" fill="url(#shirt-ph)"/>
-  <path d="M142 177c6 10 30 10 36 0" stroke="#f2c94c" stroke-width="4" stroke-linecap="round"/>
-
-  <!-- Neck & Head -->
-  <rect x="149" y="148" width="22" height="26" rx="10" fill="#f3c19d"/>
-  <circle cx="118" cy="116" r="10" fill="#f3c19d"/>
-  <circle cx="202" cy="116" r="10" fill="#f3c19d"/>
-  <circle cx="160" cy="114" r="42" fill="#fbd1b2"/>
-
-  <!-- Hair -->
-  <path d="M118 106c2-30 22-46 44-46 25 0 42 18 42 46-7-15-20-21-36-21-18 0-32 7-50 21z" fill="#222e50"/>
-  <circle cx="144" cy="68" r="14" fill="#222e50"/>
-
-  <!-- Eyes & Rosy Cheeks & Happy Smile -->
-  <circle cx="143" cy="114" r="5" fill="#0b1f44"/>
-  <circle cx="177" cy="114" r="5" fill="#0b1f44"/>
-  <circle cx="144.8" cy="112" r="1.7" fill="#ffffff"/>
-  <circle cx="178.8" cy="112" r="1.7" fill="#ffffff"/>
-  <ellipse cx="133" cy="126" rx="7" ry="4" fill="#f4978e" opacity="0.55"/>
-  <ellipse cx="187" cy="126" rx="7" ry="4" fill="#f4978e" opacity="0.55"/>
-  <path d="M146 132c6 9 22 9 28 0" stroke="#9e3b2e" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M136 101c4-3 10-3 14 0M170 101c4-3 10-3 14 0" stroke="#222e50" stroke-width="2.6" stroke-linecap="round"/>
-
-  <!-- Open Colorful Storybook -->
-  <path d="M98 194l62 12v34l-62-12v-34z" fill="#ffffff" stroke="#1a469b" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M222 194l-62 12v34l62-12v-34z" fill="#fffdf6" stroke="#1a469b" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M110 207l38 7M110 218l32 6M172 214l38-7M172 224l32-6" stroke="#c89b3c" stroke-width="3" stroke-linecap="round"/>
-
-  <!-- Cute Hands holding the book -->
-  <circle cx="102" cy="212" r="9" fill="#fbd1b2" stroke="#e0ad89" stroke-width="1.5"/>
-  <circle cx="218" cy="212" r="9" fill="#fbd1b2" stroke="#e0ad89" stroke-width="1.5"/>
+  <g transform="translate(316 142) rotate(-8)" filter="url(#ph-shadow)">
+    <rect width="42" height="42" rx="11" fill="#15703d"/>
+    <rect x="3" y="3" width="36" height="33" rx="8" fill="#1f9954"/>
+    <text x="21" y="27" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="19">C</text>
+  </g>
+  <g transform="translate(42 152)" filter="url(#ph-shadow)">
+    <rect width="74" height="32" rx="16" fill="#ffffff"/>
+    <circle cx="18" cy="16" r="9" fill="#eef4ff"/>
+    <path d="M15 16h6M18 13v6" stroke="#1a469b" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M35 12v8M41 9v14M47 13v6M53 11v10M59 14v4" stroke="#c89b3c" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <path d="M110 46l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c89b3c"/>
+  <circle cx="282" cy="108" r="4" fill="#c89b3c" opacity="0.8"/>
+  <path d="M138 238c0-42 26-66 62-66s62 24 62 66H138z" fill="url(#ph-hoodie)"/>
+  <path d="M174 174c9 14 43 14 52 0" fill="none" stroke="#ffd86b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M188 182v24M212 182v24" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+  <rect x="188" y="144" width="24" height="28" rx="10" fill="#eab692"/>
+  <path d="M188 152c8 4 16 4 24 0" fill="#d99f79" opacity="0.45"/>
+  <circle cx="152" cy="112" r="11" fill="#f2c09d"/>
+  <circle cx="152" cy="112" r="5.5" fill="#df9e78" opacity="0.5"/>
+  <circle cx="248" cy="112" r="11" fill="#f2c09d"/>
+  <circle cx="248" cy="112" r="5.5" fill="#df9e78" opacity="0.5"/>
+  <circle cx="200" cy="110" r="46" fill="#fbd3b6"/>
+  <path d="M153 106c2-34 23-54 48-54 27 0 46 21 46 54-8-16-22-24-40-24-19 0-34 8-54 24z" fill="#1e2742"/>
+  <path d="M168 62c12-12 32-14 46-4-12-2-26 0-46 4z" fill="#324066" opacity="0.6"/>
+  <path d="M172 95c5-4 13-4 18 0M210 95c5-4 13-4 18 0" stroke="#1e2742" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="181" cy="111" rx="5.5" ry="6.2" fill="#0b1f44"/>
+  <ellipse cx="219" cy="111" rx="5.5" ry="6.2" fill="#0b1f44"/>
+  <circle cx="183" cy="108.5" r="2" fill="#ffffff"/>
+  <circle cx="221" cy="108.5" r="2" fill="#ffffff"/>
+  <circle cx="179" cy="113" r="1" fill="#ffffff" opacity="0.6"/>
+  <circle cx="217" cy="113" r="1" fill="#ffffff" opacity="0.6"/>
+  <ellipse cx="169" cy="124" rx="8" ry="4.5" fill="#f28b82" opacity="0.45"/>
+  <ellipse cx="231" cy="124" rx="8" ry="4.5" fill="#f28b82" opacity="0.45"/>
+  <path d="M185 129c7 11 23 11 30 0z" fill="#b83b3b"/>
+  <path d="M189 130h22c-2 4-6 6-11 6s-9-2-11-6z" fill="#ffffff" opacity="0.9"/>
+  <g filter="url(#ph-shadow)">
+    <path d="M126 196l74 14v38l-74-14v-38z" fill="#ffffff" stroke="#1a469b" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M274 196l-74 14v38l74-14v-38z" fill="#fffdf7" stroke="#1a469b" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M140 211l46 9M140 223l38 7M214 220l46-9M214 232l38-7" stroke="#c89b3c" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <circle cx="129" cy="216" r="10" fill="#fbd3b6" stroke="#dfb08e" stroke-width="1.5"/>
+  <circle cx="271" cy="216" r="10" fill="#fbd3b6" stroke="#dfb08e" stroke-width="1.5"/>
 </svg>

@@ -1,42 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none" role="img" aria-label="Small-Group Interactive Learners character illustration">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" fill="none" role="img" aria-label="Small-Group Interactive Learners character illustration">
   <defs>
-    <linearGradient id="bg-grp" x1="0" y1="0" x2="360" y2="180" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fff8e8"/>
-      <stop offset="100%" stop-color="#eef4ff"/>
+    <linearGradient id="gr-bg" x1="0" y1="0" x2="400" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff6e3"/>
+      <stop offset="100%" stop-color="#edf4ff"/>
     </linearGradient>
+    <filter id="gr-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0b1f44" flood-opacity="0.12"/>
+    </filter>
   </defs>
-  <rect width="360" height="180" rx="18" fill="url(#bg-grp)"/>
-  <circle cx="180" cy="90" r="76" fill="#ffffff" opacity="0.8"/>
-
-  <!-- Left Learner -->
-  <path d="M68 152c0-20 12-30 26-30s26 10 26 30H68z" fill="#1b8a4b"/>
-  <circle cx="94" cy="92" r="21" fill="#f5c6a5"/>
-  <path d="M73 88c2-16 11-23 21-23s19 7 21 23c-5-7-12-10-21-10s-16 3-21 10z" fill="#1e2438"/>
-  <circle cx="86" cy="92" r="2.7" fill="#0b1f44"/>
-  <circle cx="102" cy="92" r="2.7" fill="#0b1f44"/>
-  <path d="M87 102c4 4 10 4 14 0" stroke="#9e3b2e" stroke-width="2.2" stroke-linecap="round"/>
-
-  <!-- Right Learner -->
-  <path d="M240 152c0-20 12-30 26-30s26 10 26 30h-52z" fill="#c89b3c"/>
-  <circle cx="266" cy="92" r="21" fill="#eec09c"/>
-  <path d="M245 88c2-16 11-23 21-23s19 7 21 23c-5-7-12-10-21-10s-16 3-21 10z" fill="#2c3556"/>
-  <circle cx="258" cy="92" r="2.7" fill="#0b1f44"/>
-  <circle cx="274" cy="92" r="2.7" fill="#0b1f44"/>
-  <path d="M259 102c4 4 10 4 14 0" stroke="#9e3b2e" stroke-width="2.2" stroke-linecap="round"/>
-
-  <!-- Center Learner (Hero Front) -->
-  <path d="M148 156c0-25 14-38 32-38s32 13 32 38h-64z" fill="#1a469b"/>
-  <circle cx="180" cy="84" r="25" fill="#fbd1b2"/>
-  <path d="M155 80c2-18 12-27 25-27s23 9 25 27c-6-8-14-12-25-12s-19 4-25 12z" fill="#0b1f44"/>
-  <circle cx="171" cy="84" r="3" fill="#0b1f44"/>
-  <circle cx="189" cy="84" r="3" fill="#0b1f44"/>
-  <path d="M172 96c4 5 12 5 16 0" stroke="#9e3b2e" stroke-width="2.5" stroke-linecap="round"/>
-
-  <!-- Idea Sparkles -->
-  <path d="M180 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c89b3c"/>
-  <circle cx="122" cy="46" r="5" fill="#1a469b" opacity="0.5"/>
-  <circle cx="238" cy="46" r="5" fill="#c89b3c" opacity="0.7"/>
-
-  <rect x="122" y="138" width="116" height="24" rx="12" fill="#0b1f44"/>
-  <text x="180" y="154" text-anchor="middle" fill="#f2c94c" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="11">SMALL COHORTS</text>
+  <rect width="400" height="180" rx="18" fill="url(#gr-bg)"/>
+  <circle cx="200" cy="90" r="78" fill="#ffffff" opacity="0.82"/>
+  <path d="M74 152c0-21 13-32 28-32s28 11 28 32H74z" fill="#1b8a4b"/>
+  <circle cx="102" cy="90" r="22" fill="#f5c6a5"/>
+  <path d="M80 86c2-16 11-24 22-24s20 8 22 24c-5-7-13-10-22-10s-17 3-22 10z" fill="#1d243b"/>
+  <circle cx="94" cy="90" r="2.7" fill="#0b1f44"/>
+  <circle cx="110" cy="90" r="2.7" fill="#0b1f44"/>
+  <path d="M95 100c4 4 10 4 14 0" stroke="#9e3b2e" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M270 152c0-21 13-32 28-32s28 11 28 32h-56z" fill="#c89b3c"/>
+  <circle cx="298" cy="90" r="22" fill="#eec09c"/>
+  <path d="M276 86c2-16 11-24 22-24s20 8 22 24c-5-7-13-10-22-10s-17 3-22 10z" fill="#232c4d"/>
+  <circle cx="290" cy="90" r="2.7" fill="#0b1f44"/>
+  <circle cx="306" cy="90" r="2.7" fill="#0b1f44"/>
+  <path d="M291 100c4 4 10 4 14 0" stroke="#9e3b2e" stroke-width="2.2" stroke-linecap="round"/>
+  <g filter="url(#gr-shadow)">
+    <path d="M166 154c0-27 15-41 34-41s34 14 34 41h-68z" fill="#1a469b"/>
+    <circle cx="200" cy="80" r="26" fill="#fbd3b6"/>
+    <path d="M174 75c2-19 13-28 26-28s24 9 26 28c-6-9-15-12-26-12s-20 3-26 12z" fill="#0b1f44"/>
+    <circle cx="191" cy="80" r="3" fill="#0b1f44"/>
+    <circle cx="209" cy="80" r="3" fill="#0b1f44"/>
+    <path d="M192 92c4 5 12 5 16 0" stroke="#9e3b2e" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(136 136)" filter="url(#gr-shadow)">
+    <rect width="128" height="26" rx="13" fill="#0b1f44"/>
+    <text x="64" y="17" text-anchor="middle" fill="#ffd86b" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="10.5">INTERACTIVE GROUPS</text>
+  </g>
 </svg>

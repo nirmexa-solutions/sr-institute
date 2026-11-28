@@ -1,65 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none" role="img" aria-label="Science Wizard student character with safety goggles, glowing flask, and orbiting atom">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none" role="img" aria-label="Science Wizard student character with safety goggles, glowing flask, and orbiting atom">
   <defs>
-    <linearGradient id="bg-sw" x1="0" y1="0" x2="320" y2="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#eef4ff"/>
-      <stop offset="100%" stop-color="#e8faf4"/>
+    <linearGradient id="sw-bg" x1="0" y1="0" x2="400" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#edf4ff"/>
+      <stop offset="100%" stop-color="#e4f9f1"/>
     </linearGradient>
-    <linearGradient id="flask-sw" x1="0" y1="0" x2="0" y2="1">
+    <radialGradient id="sw-glow" cx="50%" cy="52%" r="45%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sw-flask" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#38bdf8"/>
       <stop offset="100%" stop-color="#1a469b"/>
     </linearGradient>
+    <filter id="sw-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0b1f44" flood-opacity="0.12"/>
+    </filter>
   </defs>
-
-  <rect width="320" height="260" rx="22" fill="url(#bg-sw)"/>
-  <circle cx="160" cy="135" r="94" fill="#ffffff" opacity="0.8"/>
-
-  <!-- Orbiting Atom -->
-  <g transform="translate(46 58)">
-    <ellipse cx="22" cy="22" rx="20" ry="8" transform="rotate(30 22 22)" stroke="#1a469b" stroke-width="2.5"/>
-    <ellipse cx="22" cy="22" rx="20" ry="8" transform="rotate(-30 22 22)" stroke="#c89b3c" stroke-width="2.5"/>
-    <circle cx="22" cy="22" r="5" fill="#1a469b"/>
+  <rect width="400" height="260" rx="20" fill="url(#sw-bg)"/>
+  <circle cx="200" cy="136" r="115" fill="url(#sw-glow)"/>
+  <g transform="translate(46 48)" filter="url(#sw-shadow)">
+    <rect width="58" height="58" rx="16" fill="#ffffff"/>
+    <ellipse cx="29" cy="29" rx="20" ry="8" transform="rotate(32 29 29)" stroke="#1a469b" stroke-width="2.5"/>
+    <ellipse cx="29" cy="29" rx="20" ry="8" transform="rotate(-32 29 29)" stroke="#c89b3c" stroke-width="2.5"/>
+    <circle cx="29" cy="29" r="5" fill="#1a469b"/>
   </g>
-
-  <!-- Ringed Planet -->
-  <g transform="translate(234 46)">
-    <circle cx="24" cy="24" r="15" fill="#c89b3c"/>
-    <ellipse cx="24" cy="24" rx="26" ry="7" transform="rotate(-18 24 24)" stroke="#1a469b" stroke-width="3"/>
+  <g transform="translate(298 44)" filter="url(#sw-shadow)">
+    <circle cx="28" cy="28" r="17" fill="#c89b3c"/>
+    <ellipse cx="28" cy="28" rx="30" ry="8" transform="rotate(-18 28 28)" stroke="#1a469b" stroke-width="3.2"/>
   </g>
-  <path d="M254 150l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#1b8a4b"/>
-  <circle cx="64" cy="158" r="5" fill="#c89b3c"/>
-
-  <!-- Lab Coat & Shirt -->
-  <path d="M108 236c0-36 22-56 52-56s52 20 52 56H108z" fill="#ffffff" stroke="#1a469b" stroke-width="3"/>
-  <path d="M144 180l16 32 16-32" fill="#1a469b"/>
-
-  <!-- Neck & Head -->
-  <rect x="149" y="150" width="22" height="26" rx="10" fill="#f1c09b"/>
-  <circle cx="118" cy="116" r="10" fill="#f1c09b"/>
-  <circle cx="202" cy="116" r="10" fill="#f1c09b"/>
-  <circle cx="160" cy="114" r="42" fill="#fbd1b2"/>
-
-  <!-- Spiky Curious Hair -->
-  <path d="M118 106c0-26 18-48 42-48 24 0 42 20 42 48-8-14-20-20-42-20s-34 6-42 20z" fill="#2c3556"/>
-  <path d="M142 62l12-12 10 12 14-10 4 14" fill="#2c3556"/>
-
-  <!-- Safety Goggles -->
-  <rect x="122" y="100" width="32" height="24" rx="10" fill="#e0f2fe" stroke="#1a469b" stroke-width="3.5"/>
-  <rect x="166" y="100" width="32" height="24" rx="10" fill="#e0f2fe" stroke="#1a469b" stroke-width="3.5"/>
-  <line x1="154" y1="112" x2="166" y2="112" stroke="#1a469b" stroke-width="3.5"/>
-  <circle cx="138" cy="112" r="4.5" fill="#0b1f44"/>
-  <circle cx="182" cy="112" r="4.5" fill="#0b1f44"/>
-  <circle cx="139.5" cy="110.5" r="1.5" fill="#ffffff"/>
-  <circle cx="183.5" cy="110.5" r="1.5" fill="#ffffff"/>
-  <path d="M146 135c6 8 22 8 28 0" stroke="#9e3b2e" stroke-width="3.2" stroke-linecap="round"/>
-
-  <!-- Glowing Science Flask -->
-  <g transform="translate(190 164)">
-    <rect x="16" y="2" width="14" height="16" rx="2" fill="#e0f2fe" stroke="#1a469b" stroke-width="2.5"/>
-    <path d="M16 18L4 48c-2 4 1 8 6 8h26c5 0 8-4 6-8L30 18H16z" fill="url(#flask-sw)" stroke="#1a469b" stroke-width="2.5"/>
-    <circle cx="20" cy="40" r="3" fill="#ffffff" opacity="0.8"/>
-    <circle cx="28" cy="34" r="2" fill="#f2c94c"/>
-    <circle cx="23" cy="-5" r="3.5" fill="#38bdf8"/>
-    <circle cx="30" cy="-12" r="2.5" fill="#c89b3c"/>
+  <path d="M322 154l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#1b8a4b"/>
+  <circle cx="72" cy="166" r="5.5" fill="#c89b3c"/>
+  <path d="M136 242c0-42 26-66 64-66s64 24 64 66H136z" fill="#ffffff" stroke="#1a469b" stroke-width="3"/>
+  <path d="M180 176l20 36 20-36" fill="#1a469b"/>
+  <rect x="188" y="144" width="24" height="28" rx="10" fill="#eab692"/>
+  <circle cx="152" cy="112" r="11" fill="#eab692"/>
+  <circle cx="248" cy="112" r="11" fill="#eab692"/>
+  <circle cx="200" cy="110" r="46" fill="#fbd3b6"/>
+  <path d="M153 102c0-29 20-52 47-52s47 22 47 52c-10-15-24-22-47-22s-37 7-47 22z" fill="#232c4d"/>
+  <path d="M178 55l14-14 12 14 16-12 5 16" fill="#232c4d"/>
+  <rect x="159" y="96" width="35" height="26" rx="11" fill="#e0f2fe" stroke="#1a469b" stroke-width="3.5"/>
+  <rect x="206" y="96" width="35" height="26" rx="11" fill="#e0f2fe" stroke="#1a469b" stroke-width="3.5"/>
+  <line x1="194" y1="109" x2="206" y2="109" stroke="#1a469b" stroke-width="3.5"/>
+  <circle cx="176.5" cy="109" r="5" fill="#0b1f44"/>
+  <circle cx="223.5" cy="109" r="5" fill="#0b1f44"/>
+  <circle cx="178.3" cy="107" r="1.7" fill="#ffffff"/>
+  <circle cx="225.3" cy="107" r="1.7" fill="#ffffff"/>
+  <path d="M185 133c7 9 23 9 30 0" stroke="#9e3b2e" stroke-width="3.2" stroke-linecap="round"/>
+  <g transform="translate(234 158)" filter="url(#sw-shadow)">
+    <rect x="18" y="2" width="14" height="17" rx="2.5" fill="#e0f2fe" stroke="#1a469b" stroke-width="2.5"/>
+    <path d="M18 19L4 52c-2 4.5 1.5 9 6.5 9h29c5 0 8.5-4.5 6.5-9L32 19H18z" fill="url(#sw-flask)" stroke="#1a469b" stroke-width="2.5"/>
+    <circle cx="22" cy="43" r="3.5" fill="#ffffff" opacity="0.85"/>
+    <circle cx="31" cy="36" r="2.3" fill="#ffd86b"/>
+    <circle cx="25" cy="-6" r="3.8" fill="#38bdf8"/>
+    <circle cx="33" cy="-14" r="2.8" fill="#c89b3c"/>
   </g>
-  <circle cx="195" cy="204" r="9" fill="#fbd1b2" stroke="#e0ad89" stroke-width="1.5"/>
+  <circle cx="238" cy="204" r="10" fill="#fbd3b6" stroke="#dfb08e" stroke-width="1.5"/>
 </svg>
