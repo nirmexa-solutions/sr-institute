@@ -1294,8 +1294,10 @@ dialog.sr-dialog::backdrop {
 }
 
 .board-badge img {
-  width: 40px;
-  height: 40px;
+  height: 38px;
+  width: auto;
+  max-width: 82px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -1397,6 +1399,10 @@ dialog.sr-dialog::backdrop {
 }
 
 @media (max-width: 640px) {
+  .hide-mobile {
+    display: none !important;
+  }
+
   .container {
     width: calc(100% - 1.5rem);
   }
@@ -1471,12 +1477,16 @@ dialog.sr-dialog::backdrop {
   }
 
   .board-badge {
-    padding: 0.55rem 0.85rem;
+    padding: 0.5rem 0.85rem;
   }
 
   .board-badge img {
-    width: 34px;
-    height: 34px;
+    height: 30px;
+    max-width: 66px;
+  }
+
+  .board-badge span {
+    display: none;
   }
 
   .whatsapp-float {

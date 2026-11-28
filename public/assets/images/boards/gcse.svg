@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="GCSE and International GCSE Emblem">
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#0b1f44" stroke="#c89b3c" stroke-width="2.5"/>
-  <circle cx="32" cy="27" r="11" fill="none" stroke="#c89b3c" stroke-width="2"/>
-  <ellipse cx="32" cy="27" rx="5" ry="11" fill="none" stroke="#ffffff" stroke-width="1.5"/>
-  <line x1="21" y1="27" x2="43" y2="27" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="32" y="51" text-anchor="middle" fill="#c89b3c" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="0.8">GCSE</text>
-</svg>
