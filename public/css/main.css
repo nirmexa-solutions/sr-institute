@@ -1259,7 +1259,8 @@ dialog.sr-dialog::backdrop {
   align-items: center;
   gap: 1rem;
   padding-inline-end: 1rem;
-  animation: boards-scroll 34s linear infinite;
+  will-change: transform;
+  animation: boards-scroll 26s linear infinite;
 }
 
 .boards-marquee:hover .boards-track {
@@ -1268,10 +1269,10 @@ dialog.sr-dialog::backdrop {
 
 @keyframes boards-scroll {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-100%);
+    transform: translate3d(-100%, 0, 0);
   }
 }
 
@@ -1478,6 +1479,10 @@ dialog.sr-dialog::backdrop {
 
   .board-badge {
     padding: 0.5rem 0.85rem;
+  }
+
+  .boards-track {
+    animation-duration: 20s;
   }
 
   .board-badge img {
