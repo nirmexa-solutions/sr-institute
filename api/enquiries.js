@@ -1,4 +1,4 @@
-const ALLOWED_CLASS_TYPES = new Set(['One-on-One', 'Group']);
+﻿const ALLOWED_CLASS_TYPES = new Set(['One-on-One', 'Group']);
 
 function clean(val, max = 300) {
   if (typeof val !== 'string') return '';
@@ -132,32 +132,32 @@ export default async function handler(req, res) {
 
     const payload = templateName
       ? {
-          messaging_product: 'whatsapp',
-          to: ownerPhone,
-          type: 'template',
-          template: {
-            name: templateName,
-            language: { code: 'en' },
-            components: [
-              {
-                type: 'body',
-                parameters: [
-                  { type: 'text', text: data.parentName },
-                  { type: 'text', text: data.studentName },
-                  { type: 'text', text: data.country },
-                  { type: 'text', text: data.grade },
-                  { type: 'text', text: data.curriculum },
-                  { type: 'text', text: data.subjectOrCourse },
-                  { type: 'text', text: data.classType },
-                  { type: 'text', text: data.timezone },
-                  { type: 'text', text: data.whatsappNumber },
-                  { type: 'text', text: data.email },
-                  { type: 'text', text: data.additionalRequirements || 'None' }
-                ]
-              }
-            ]
-          }
+        messaging_product: 'whatsapp',
+        to: ownerPhone,
+        type: 'template',
+        template: {
+          name: templateName,
+          language: { code: 'en' },
+          components: [
+            {
+              type: 'body',
+              parameters: [
+                { type: 'text', text: data.parentName },
+                { type: 'text', text: data.studentName },
+                { type: 'text', text: data.country },
+                { type: 'text', text: data.grade },
+                { type: 'text', text: data.curriculum },
+                { type: 'text', text: data.subjectOrCourse },
+                { type: 'text', text: data.classType },
+                { type: 'text', text: data.timezone },
+                { type: 'text', text: data.whatsappNumber },
+                { type: 'text', text: data.email },
+                { type: 'text', text: data.additionalRequirements || 'None' }
+              ]
+            }
+          ]
         }
+      }
       : {
           messaging_product: 'whatsapp',
           recipient_type: 'individual',
