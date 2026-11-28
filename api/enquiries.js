@@ -28,8 +28,9 @@ function formatMessage(data, ref) {
 
 /**
  * Vercel Serverless Function for SR Institute enquiries.
- * Validates all 11 fields and sends a direct notification to the owner's WhatsApp
- * via the Official Meta WhatsApp Business Cloud API without redirecting the user.
+ * Validates all 11 fields and sends a direct WhatsApp notification to the owner
+ * via CallMeBot (primary, zero-config) or Meta WhatsApp Cloud API (optional fallback),
+ * without redirecting the visitor away from the page.
  */
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -73,6 +74,7 @@ export default async function handler(req, res) {
 
   const ref = `SR-${Date.now().toString(36).toUpperCase()}`;
   const ownerPhone = (process.env.WHATSAPP_OWNER_NUMBER || '917079248804').replace(/[^\d]/g, '');
+  const callmebotKey = process.env.CALLMEBOT_API_KEY?.trim();
   const metaToken = process.env.WHATSAPP_CLOUD_API_TOKEN?.trim();
   const metaPhoneId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
   const apiVersion = process.env.WHATSAPP_API_VERSION?.trim() || 'v21.0';
@@ -81,7 +83,26 @@ export default async function handler(req, res) {
   let whatsappDelivered = false;
   let whatsappMessageId = '';
 
-  if (metaToken && metaPhoneId) {
+  if (callmebotKey) {
+    const messageText = formatMessage(data, ref);
+    const url =
+      `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(ownerPhone)}` +
+      `&text=${encodeURIComponent(messageText)}` +
+      `&apikey=${encodeURIComponent(callmebotKey)}`;
+
+    try {
+      const response = await fetch(url, { method: 'GET' });
+      const bodyText = await response.text().catch(() => '');
+      if (response.ok && !/error|invalid|wrong/i.test(bodyText)) {
+        whatsappDelivered = true;
+        whatsappMessageId = `callmebot-${ref}`;
+      } else {
+        console.error('CallMeBot API error:', response.status, bodyText.slice(0, 200));
+      }
+    } catch (err) {
+      console.error('CallMeBot request failed:', err);
+    }
+  } else if (metaToken && metaPhoneId) {
     const endpoint = `https://graph.facebook.com/${apiVersion}/${metaPhoneId}/messages`;
 
     const payload = templateName
