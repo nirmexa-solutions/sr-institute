@@ -1,0 +1,21 @@
+{
+  "name": "SR Institute — Global Online Learning & Skill Development Academy",
+  "short_name": "SR Institute",
+  "description": "Personalised 1-on-1 & small-group online tuition for KG to Grade 12 across Cambridge, IB, British, American, CBSE & ICSE curricula.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1f44",
+  "theme_color": "#1a469b",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
