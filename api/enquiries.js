@@ -86,13 +86,15 @@ async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, tem
     }
     lastError = firstTry.json?.error?.message || `HTTP ${firstTry.status}`;
 
-    // Retry with en_US if primary was 'en' (Meta often registers English templates as en_US)
+    // Retry with en_US and en_GB if primary was 'en'
     if (primaryLang === 'en') {
-      const usTry = await sendRequest(buildTemplatePayload('en_US'));
-      if (usTry.ok) {
-        return { delivered: true, id: usTry.json.messages[0].id, mode: 'template:en_US', error: '' };
+      for (const fallbackLang of ['en_US', 'en_GB']) {
+        const langTry = await sendRequest(buildTemplatePayload(fallbackLang));
+        if (langTry.ok) {
+          return { delivered: true, id: langTry.json.messages[0].id, mode: `template:${fallbackLang}`, error: '' };
+        }
+        lastError = langTry.json?.error?.message || lastError;
       }
-      lastError = usTry.json?.error?.message || lastError;
     }
   }
 
