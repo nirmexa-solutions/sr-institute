@@ -494,12 +494,13 @@ export function mountEnquiryForm(container, options = {}) {
 
       // Primary: Serverless Enquiry endpoint (Google Sheets + WhatsApp in parallel)
       let apiRes;
+      let serverMsg = '';
       try {
         apiRes = await fetch('/api/enquiries', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           keepalive: true,
-          signal: AbortSignal.timeout(10000),
+          signal: AbortSignal.timeout(25000),
           body: JSON.stringify(payload)
         });
       } catch {
@@ -509,8 +510,12 @@ export function mountEnquiryForm(container, options = {}) {
       if (apiRes && apiRes.ok) {
         const json = await apiRes.json().catch(() => ({}));
         if (json.referenceCode) referenceCode = json.referenceCode;
-        saved = true;
+        saved = Boolean(json.ok !== false);
       } else {
+        if (apiRes) {
+          const errJson = await apiRes.json().catch(() => ({}));
+          if (errJson.message) serverMsg = errJson.message;
+        }
         const config = await getSiteConfig().catch(() => null);
         const formEndpoint = config?.contact?.staticFormEndpoint?.trim();
         if (formEndpoint) {
@@ -525,7 +530,7 @@ export function mountEnquiryForm(container, options = {}) {
       }
 
       if (!saved) {
-        throw new Error('Submission failed');
+        throw new Error(serverMsg || 'Submission failed');
       }
 
       trackConversion('enquiry_submit', { programme: payload.subjectOrCourse });
@@ -569,10 +574,12 @@ export function mountEnquiryForm(container, options = {}) {
 
       form.reset();
       if (tzBadge) tzBadge.hidden = true;
-    } catch {
+    } catch (err) {
       statusBox.hidden = false;
       statusBox.className = 'form-status form-status--error';
-      statusBox.textContent = 'Unable to submit right now. Please try again or call +91 70792 48804.';
+      statusBox.textContent = (err && err.message && err.message !== 'Submission failed')
+        ? err.message
+        : 'Unable to submit right now. Please try again or call +91 70792 48804.';
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit Enquiry & Book Free Demo';
