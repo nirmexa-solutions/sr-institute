@@ -37,14 +37,15 @@ async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, tem
     'Content-Type': 'application/json'
   };
 
-  const buildTemplatePayload = (name, langCode) => ({
-    messaging_product: 'whatsapp',
-    to: ownerPhone,
-    type: 'template',
-    template: {
-      name,
-      language: { code: langCode },
-      components: [
+  const buildTemplatePayload = (name, langCode, withComponents = true) => {
+    const payload = {
+      messaging_product: 'whatsapp',
+      to: ownerPhone,
+      type: 'template',
+      template: { name, language: { code: langCode } }
+    };
+    if (withComponents) {
+      payload.template.components = [
         {
           type: 'body',
           parameters: [
@@ -61,9 +62,10 @@ async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, tem
             { type: 'text', text: paramText(data.additionalRequirements, 'None') }
           ]
         }
-      ]
+      ];
     }
-  });
+    return payload;
+  };
 
   const sendRequest = async (payload) => {
     const res = await fetch(endpoint, {
@@ -77,22 +79,37 @@ async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, tem
   };
 
   let lastError = '';
-  const namesToTry = Array.from(new Set([templateName, 'sr_new_enquiry'].filter(Boolean)));
-  const langsToTry = Array.from(new Set([templateLang || 'en', 'en_US', 'en_GB']));
+
+  // Priority order: sr_new_enquiry (confirmed active), then env var name if different
+  const namesToTry = Array.from(new Set(['sr_new_enquiry', templateName].filter(Boolean)));
+  // 'en' confirmed from Meta template screenshot; try en_US as fallback only
+  const langsToTry = Array.from(new Set([templateLang || 'en', 'en', 'en_US']));
 
   for (const tName of namesToTry) {
     for (const lCode of langsToTry) {
-      const attempt = await sendRequest(buildTemplatePayload(tName, lCode));
+      // Try with components (parameters) first
+      const attempt = await sendRequest(buildTemplatePayload(tName, lCode, true));
       if (attempt.ok) {
         return { delivered: true, id: attempt.json.messages[0].id, mode: `template:${tName}:${lCode}`, error: '' };
       }
       lastError = attempt.json?.error?.message || `HTTP ${attempt.status}`;
-      // Stop trying other languages for this name if the error is NOT a missing translation
-      if (!/132001|translation/i.test(lastError)) break;
+      const isMissingTranslation = /132001|translation/i.test(lastError);
+
+      // If param count mismatch or structure error, try without components
+      if (!isMissingTranslation && /component|param|132012|132000/i.test(lastError)) {
+        const attempt2 = await sendRequest(buildTemplatePayload(tName, lCode, false));
+        if (attempt2.ok) {
+          return { delivered: true, id: attempt2.json.messages[0].id, mode: `template_noparams:${tName}:${lCode}`, error: '' };
+        }
+        lastError = attempt2.json?.error?.message || lastError;
+      }
+
+      // Only keep trying other language codes if this was a translation/language error
+      if (!isMissingTranslation) break;
     }
   }
 
-  // Fallback to direct text message (works within 24h window or if no template is approved yet)
+  // Fallback to direct text message (works within 24h session window)
   const textTry = await sendRequest({
     messaging_product: 'whatsapp',
     recipient_type: 'individual',
