@@ -545,7 +545,7 @@ export function mountEnquiryForm(container, options = {}) {
       const waMsg = encodeURIComponent(
         `Hi SR Institute! I submitted an enquiry for ${payload.studentName} (${payload.grade}). Ref: ${referenceCode}.`
       );
-      const waLink = `https://wa.me/917079248804?text=${waMsg}`;
+      const waLink = `https://wa.me/918923644911?text=${waMsg}`;
 
       statusBox.innerHTML = `
         <div class="form-success-card" role="alert">
@@ -579,7 +579,7 @@ export function mountEnquiryForm(container, options = {}) {
       statusBox.className = 'form-status form-status--error';
       statusBox.textContent = (err && err.message && err.message !== 'Submission failed')
         ? err.message
-        : 'Unable to submit right now. Please try again or call +91 70792 48804.';
+        : 'Unable to submit right now. Please try again or call +91 89236 44911.';
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit Enquiry & Book Free Demo';

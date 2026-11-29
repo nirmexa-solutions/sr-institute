@@ -181,7 +181,16 @@ export default async function handler(req, res) {
 
   const ref = `SR-${Date.now().toString(36).toUpperCase()}`;
   const messageText = formatMessage(data, ref);
-  const ownerPhone = (process.env.WHATSAPP_OWNER_NUMBER || '917079248804').replace(/[^\d]/g, '');
+  const rawOwners = process.env.WHATSAPP_OWNER_NUMBER || '918923644911';
+  const ownerPhones = Array.from(
+    new Set(
+      rawOwners
+        .split(',')
+        .map((n) => n.replace(/[^\d]/g, ''))
+        .filter((n) => n.length >= 7)
+    )
+  );
+  if (!ownerPhones.length) ownerPhones.push('918923644911');
   const sheetsWebhook = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
   const metaToken = process.env.WHATSAPP_CLOUD_API_TOKEN?.trim();
   const metaPhoneId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
@@ -220,33 +229,37 @@ export default async function handler(req, res) {
 
   if (metaToken && metaPhoneId) {
     const endpoint = `https://graph.facebook.com/${apiVersion}/${metaPhoneId}/messages`;
-    tasks.push(
-      sendMetaWhatsApp({
-        endpoint,
-        token: metaToken,
-        ownerPhone,
-        templateName,
-        templateLang,
-        data,
-        messageText
-      })
-        .then((result) => {
-          whatsappDelivered = result.delivered;
-          whatsappMessageId = result.id;
-          whatsappMode = result.mode || '';
-          whatsappError = result.error || '';
-          if (!result.delivered) {
-            console.error('Meta WhatsApp API error:', result.error);
-          }
+    for (const ownerPhone of ownerPhones) {
+      tasks.push(
+        sendMetaWhatsApp({
+          endpoint,
+          token: metaToken,
+          ownerPhone,
+          templateName,
+          templateLang,
+          data,
+          messageText
         })
-        .catch((err) => {
-          whatsappError = err?.message || 'Meta request failed';
-          console.error('Meta WhatsApp API request failed:', err);
-        })
-    );
+          .then((result) => {
+            if (result.delivered) {
+              whatsappDelivered = true;
+              if (!whatsappMessageId) whatsappMessageId = result.id;
+            } else {
+              whatsappError = result.error || whatsappError;
+              console.error(`Meta WhatsApp API error (${ownerPhone}):`, result.error);
+            }
+            whatsappMode = result.mode || whatsappMode;
+          })
+          .catch((err) => {
+            whatsappError = err?.message || 'Meta request failed';
+            console.error(`Meta WhatsApp API request failed (${ownerPhone}):`, err);
+          })
+      );
+    }
   } else if (callmebotKey) {
+    const primaryOwner = ownerPhones[0];
     const url =
-      `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(ownerPhone)}` +
+      `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(primaryOwner)}` +
       `&text=${encodeURIComponent(messageText)}` +
       `&apikey=${encodeURIComponent(callmebotKey)}`;
 
