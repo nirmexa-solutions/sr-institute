@@ -1,4 +1,4 @@
-﻿const ALLOWED_CLASS_TYPES = new Set(['One-on-One', 'Group']);
+const ALLOWED_CLASS_TYPES = new Set(['One-on-One', 'Group']);
 
 function clean(val, max = 300) {
   if (typeof val !== 'string') return '';
@@ -82,7 +82,7 @@ async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, tem
     const primaryLang = templateLang || 'en';
     const firstTry = await sendRequest(buildTemplatePayload(primaryLang));
     if (firstTry.ok) {
-      return { delivered: true, id: firstTry.json.messages[0].id, error: '' };
+      return { delivered: true, id: firstTry.json.messages[0].id, mode: `template:${primaryLang}`, error: '' };
     }
     lastError = firstTry.json?.error?.message || `HTTP ${firstTry.status}`;
 
@@ -90,7 +90,7 @@ async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, tem
     if (primaryLang === 'en') {
       const usTry = await sendRequest(buildTemplatePayload('en_US'));
       if (usTry.ok) {
-        return { delivered: true, id: usTry.json.messages[0].id, error: '' };
+        return { delivered: true, id: usTry.json.messages[0].id, mode: 'template:en_US', error: '' };
       }
       lastError = usTry.json?.error?.message || lastError;
     }
@@ -106,12 +106,18 @@ async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, tem
   });
 
   if (textTry.ok) {
-    return { delivered: true, id: textTry.json.messages[0].id, error: '' };
+    return {
+      delivered: true,
+      id: textTry.json.messages[0].id,
+      mode: 'text_fallback',
+      error: templateName ? `Template failed (${lastError}); sent text fallback` : 'No WHATSAPP_TEMPLATE_NAME set; sent text'
+    };
   }
 
   return {
     delivered: false,
     id: '',
+    mode: 'failed',
     error: textTry.json?.error?.message || lastError || `HTTP ${textTry.status}`
   };
 }
@@ -174,6 +180,7 @@ export default async function handler(req, res) {
   let sheetsSaved = false;
   let whatsappDelivered = false;
   let whatsappMessageId = '';
+  let whatsappMode = '';
   let whatsappError = '';
 
   const tasks = [];
@@ -213,7 +220,8 @@ export default async function handler(req, res) {
         .then((result) => {
           whatsappDelivered = result.delivered;
           whatsappMessageId = result.id;
-          whatsappError = result.error;
+          whatsappMode = result.mode || '';
+          whatsappError = result.error || '';
           if (!result.delivered) {
             console.error('Meta WhatsApp API error:', result.error);
           }
@@ -257,8 +265,9 @@ export default async function handler(req, res) {
     referenceCode: ref,
     sheetsSaved,
     whatsappDelivered,
+    whatsappMode,
     whatsappMessageId,
-    whatsappError: whatsappDelivered ? undefined : whatsappError,
+    whatsappNote: whatsappError || undefined,
     message: 'Enquiry submitted successfully! We will contact you soon.'
   });
 }
