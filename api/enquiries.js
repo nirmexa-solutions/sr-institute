@@ -37,12 +37,12 @@ async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, tem
     'Content-Type': 'application/json'
   };
 
-  const buildTemplatePayload = (langCode) => ({
+  const buildTemplatePayload = (name, langCode) => ({
     messaging_product: 'whatsapp',
     to: ownerPhone,
     type: 'template',
     template: {
-      name: templateName,
+      name,
       language: { code: langCode },
       components: [
         {
@@ -77,24 +77,18 @@ async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, tem
   };
 
   let lastError = '';
+  const namesToTry = Array.from(new Set([templateName, 'sr_new_enquiry'].filter(Boolean)));
+  const langsToTry = Array.from(new Set([templateLang || 'en', 'en_US', 'en_GB']));
 
-  if (templateName) {
-    const primaryLang = templateLang || 'en';
-    const firstTry = await sendRequest(buildTemplatePayload(primaryLang));
-    if (firstTry.ok) {
-      return { delivered: true, id: firstTry.json.messages[0].id, mode: `template:${primaryLang}`, error: '' };
-    }
-    lastError = firstTry.json?.error?.message || `HTTP ${firstTry.status}`;
-
-    // Retry with en_US and en_GB if primary was 'en'
-    if (primaryLang === 'en') {
-      for (const fallbackLang of ['en_US', 'en_GB']) {
-        const langTry = await sendRequest(buildTemplatePayload(fallbackLang));
-        if (langTry.ok) {
-          return { delivered: true, id: langTry.json.messages[0].id, mode: `template:${fallbackLang}`, error: '' };
-        }
-        lastError = langTry.json?.error?.message || lastError;
+  for (const tName of namesToTry) {
+    for (const lCode of langsToTry) {
+      const attempt = await sendRequest(buildTemplatePayload(tName, lCode));
+      if (attempt.ok) {
+        return { delivered: true, id: attempt.json.messages[0].id, mode: `template:${tName}:${lCode}`, error: '' };
       }
+      lastError = attempt.json?.error?.message || `HTTP ${attempt.status}`;
+      // Stop trying other languages for this name if the error is NOT a missing translation
+      if (!/132001|translation/i.test(lastError)) break;
     }
   }
 
@@ -112,7 +106,7 @@ async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, tem
       delivered: true,
       id: textTry.json.messages[0].id,
       mode: 'text_fallback',
-      error: templateName ? `Template failed (${lastError}); sent text fallback` : 'No WHATSAPP_TEMPLATE_NAME set; sent text'
+      error: `Template(s) [${namesToTry.join(', ')}] failed (${lastError}); sent text fallback`
     };
   }
 
