@@ -278,9 +278,7 @@ export default async function handler(req, res) {
     referenceCode: ref,
     sheetsSaved,
     whatsappDelivered,
-    whatsappMode,
     whatsappMessageId,
-    whatsappNote: whatsappError || undefined,
     message: 'Enquiry submitted successfully! We will contact you soon.'
   });
 }
