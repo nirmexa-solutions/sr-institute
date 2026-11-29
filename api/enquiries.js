@@ -2,12 +2,17 @@
 
 function clean(val, max = 300) {
   if (typeof val !== 'string') return '';
-  return val.replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max);
+  return val.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+}
+
+function paramText(val, fallback = 'None', max = 500) {
+  const cleaned = clean(String(val ?? ''), max);
+  return cleaned || fallback;
 }
 
 function formatMessage(data, ref) {
   return [
-    'NEW STUDENT ENQUIRY – SR INSTITUTE',
+    'NEW STUDENT ENQUIRY \u2013 SR INSTITUTE',
     `Ref: ${ref}`,
     '',
     `Parent Name: ${data.parentName}`,
@@ -26,11 +31,94 @@ function formatMessage(data, ref) {
   ].join('\n');
 }
 
+async function sendMetaWhatsApp({ endpoint, token, ownerPhone, templateName, templateLang, data, messageText }) {
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    'Content-Type': 'application/json'
+  };
+
+  const buildTemplatePayload = (langCode) => ({
+    messaging_product: 'whatsapp',
+    to: ownerPhone,
+    type: 'template',
+    template: {
+      name: templateName,
+      language: { code: langCode },
+      components: [
+        {
+          type: 'body',
+          parameters: [
+            { type: 'text', text: paramText(data.parentName) },
+            { type: 'text', text: paramText(data.studentName) },
+            { type: 'text', text: paramText(data.country) },
+            { type: 'text', text: paramText(data.grade) },
+            { type: 'text', text: paramText(data.curriculum) },
+            { type: 'text', text: paramText(data.subjectOrCourse) },
+            { type: 'text', text: paramText(data.classType) },
+            { type: 'text', text: paramText(data.timezone) },
+            { type: 'text', text: paramText(data.whatsappNumber) },
+            { type: 'text', text: paramText(data.email) },
+            { type: 'text', text: paramText(data.additionalRequirements, 'None') }
+          ]
+        }
+      ]
+    }
+  });
+
+  const sendRequest = async (payload) => {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      signal: AbortSignal.timeout(6500),
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json().catch(() => ({}));
+    return { ok: res.ok && Boolean(json?.messages?.[0]?.id), json, status: res.status };
+  };
+
+  let lastError = '';
+
+  if (templateName) {
+    const primaryLang = templateLang || 'en';
+    const firstTry = await sendRequest(buildTemplatePayload(primaryLang));
+    if (firstTry.ok) {
+      return { delivered: true, id: firstTry.json.messages[0].id, error: '' };
+    }
+    lastError = firstTry.json?.error?.message || `HTTP ${firstTry.status}`;
+
+    // Retry with en_US if primary was 'en' (Meta often registers English templates as en_US)
+    if (primaryLang === 'en') {
+      const usTry = await sendRequest(buildTemplatePayload('en_US'));
+      if (usTry.ok) {
+        return { delivered: true, id: usTry.json.messages[0].id, error: '' };
+      }
+      lastError = usTry.json?.error?.message || lastError;
+    }
+  }
+
+  // Fallback to direct text message (works within 24h window or if no template is approved yet)
+  const textTry = await sendRequest({
+    messaging_product: 'whatsapp',
+    recipient_type: 'individual',
+    to: ownerPhone,
+    type: 'text',
+    text: { preview_url: false, body: messageText }
+  });
+
+  if (textTry.ok) {
+    return { delivered: true, id: textTry.json.messages[0].id, error: '' };
+  }
+
+  return {
+    delivered: false,
+    id: '',
+    error: textTry.json?.error?.message || lastError || `HTTP ${textTry.status}`
+  };
+}
+
 /**
  * Vercel Serverless Function for SR Institute enquiries.
- * Validates all 11 fields and dispatches the formatted enquiry in parallel to
- * Google Sheets (zero data loss) and configured alert channels (CallMeBot, Meta
- * WhatsApp Cloud API, Telegram, Web3Forms) without redirecting the visitor.
+ * Validates all 11 fields and dispatches to Google Sheets & WhatsApp in parallel.
  */
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -76,15 +164,17 @@ export default async function handler(req, res) {
   const messageText = formatMessage(data, ref);
   const ownerPhone = (process.env.WHATSAPP_OWNER_NUMBER || '917079248804').replace(/[^\d]/g, '');
   const sheetsWebhook = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
-  const callmebotKey = process.env.CALLMEBOT_API_KEY?.trim();
   const metaToken = process.env.WHATSAPP_CLOUD_API_TOKEN?.trim();
   const metaPhoneId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
   const apiVersion = process.env.WHATSAPP_API_VERSION?.trim() || 'v21.0';
   const templateName = process.env.WHATSAPP_TEMPLATE_NAME?.trim();
+  const templateLang = process.env.WHATSAPP_TEMPLATE_LANG?.trim();
+  const callmebotKey = process.env.CALLMEBOT_API_KEY?.trim();
 
   let sheetsSaved = false;
   let whatsappDelivered = false;
   let whatsappMessageId = '';
+  let whatsappError = '';
 
   const tasks = [];
 
@@ -108,88 +198,56 @@ export default async function handler(req, res) {
     );
   }
 
-  if (callmebotKey) {
+  if (metaToken && metaPhoneId) {
+    const endpoint = `https://graph.facebook.com/${apiVersion}/${metaPhoneId}/messages`;
+    tasks.push(
+      sendMetaWhatsApp({
+        endpoint,
+        token: metaToken,
+        ownerPhone,
+        templateName,
+        templateLang,
+        data,
+        messageText
+      })
+        .then((result) => {
+          whatsappDelivered = result.delivered;
+          whatsappMessageId = result.id;
+          whatsappError = result.error;
+          if (!result.delivered) {
+            console.error('Meta WhatsApp API error:', result.error);
+          }
+        })
+        .catch((err) => {
+          whatsappError = err?.message || 'Meta request failed';
+          console.error('Meta WhatsApp API request failed:', err);
+        })
+    );
+  } else if (callmebotKey) {
     const url =
       `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(ownerPhone)}` +
       `&text=${encodeURIComponent(messageText)}` +
       `&apikey=${encodeURIComponent(callmebotKey)}`;
 
     tasks.push(
-      fetch(url, { method: 'GET', signal: AbortSignal.timeout(7000) })
+      fetch(url, { method: 'GET', signal: AbortSignal.timeout(6500) })
         .then(async (response) => {
           const bodyText = await response.text().catch(() => '');
           if (response.ok && !/error|invalid|wrong/i.test(bodyText)) {
             whatsappDelivered = true;
             whatsappMessageId = `callmebot-${ref}`;
           } else {
-            console.error('CallMeBot API error:', response.status, bodyText.slice(0, 200));
+            whatsappError = bodyText.slice(0, 120) || `HTTP ${response.status}`;
+            console.error('CallMeBot API error:', response.status, whatsappError);
           }
         })
-        .catch((err) => console.error('CallMeBot request failed:', err))
-    );
-  } else if (metaToken && metaPhoneId) {
-    const endpoint = `https://graph.facebook.com/${apiVersion}/${metaPhoneId}/messages`;
-
-    const payload = templateName
-      ? {
-        messaging_product: 'whatsapp',
-        to: ownerPhone,
-        type: 'template',
-        template: {
-          name: templateName,
-          language: { code: 'en' },
-          components: [
-            {
-              type: 'body',
-              parameters: [
-                { type: 'text', text: data.parentName },
-                { type: 'text', text: data.studentName },
-                { type: 'text', text: data.country },
-                { type: 'text', text: data.grade },
-                { type: 'text', text: data.curriculum },
-                { type: 'text', text: data.subjectOrCourse },
-                { type: 'text', text: data.classType },
-                { type: 'text', text: data.timezone },
-                { type: 'text', text: data.whatsappNumber },
-                { type: 'text', text: data.email },
-                { type: 'text', text: data.additionalRequirements || 'None' }
-              ]
-            }
-          ]
-        }
-      }
-      : {
-          messaging_product: 'whatsapp',
-          recipient_type: 'individual',
-          to: ownerPhone,
-          type: 'text',
-          text: {
-            preview_url: false,
-            body: messageText
-          }
-        };
-
-    tasks.push(
-      fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${metaToken}`,
-          'Content-Type': 'application/json'
-        },
-        signal: AbortSignal.timeout(7000),
-        body: JSON.stringify(payload)
-      })
-        .then(async (response) => {
-          const json = await response.json().catch(() => ({}));
-          if (response.ok && json?.messages?.[0]?.id) {
-            whatsappDelivered = true;
-            whatsappMessageId = json.messages[0].id;
-          } else {
-            console.error('Meta WhatsApp API error:', json?.error?.message || response.status);
-          }
+        .catch((err) => {
+          whatsappError = err?.message || 'CallMeBot request failed';
+          console.error('CallMeBot request failed:', err);
         })
-        .catch((err) => console.error('Meta WhatsApp API request failed:', err))
     );
+  } else {
+    whatsappError = 'WhatsApp credentials not configured in environment variables.';
   }
 
   await Promise.allSettled(tasks);
@@ -200,6 +258,7 @@ export default async function handler(req, res) {
     sheetsSaved,
     whatsappDelivered,
     whatsappMessageId,
-    message: 'Form Submitted! We will contact you soon.'
+    whatsappError: whatsappDelivered ? undefined : whatsappError,
+    message: 'Enquiry submitted successfully! We will contact you soon.'
   });
 }
