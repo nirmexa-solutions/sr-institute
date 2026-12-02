@@ -4,6 +4,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "srinstitute.in.net"
+        }
+      ],
+      "destination": "https://www.srinstitute.in.net/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
