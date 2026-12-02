@@ -1,98 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://www.srinstitute.in.net/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/tutoring.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/tutoring</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/courses.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/courses</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/courses/math-champ.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/courses/math-champ</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/courses/public-speaking-creative-writing.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/courses/public-speaking-creative-writing</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/courses/science-wizard.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/courses/science-wizard</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/courses/phonics-reading.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/courses/phonics-reading</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/curricula.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/curricula</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/contact.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/contact</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/about.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/about</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/tutors.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/tutors</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/how-it-works.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/how-it-works</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/testimonials.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/testimonials</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/legal/privacy-policy.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/legal/privacy-policy</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/legal/terms-and-conditions.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/legal/terms-and-conditions</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.srinstitute.in.net/legal/refund-policy.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.srinstitute.in.net/legal/refund-policy</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
